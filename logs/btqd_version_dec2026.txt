@@ -1,0 +1,11 @@
+BTQ Core version v0.6.0
+Copyright (C) 2009-2026 The BTQ Core developers
+Copyright (C) 2009-2026 The Bitcoin Core developers
+
+Please contribute if you find BTQ Core useful. Visit
+<https://bitcoinquantum.com/> for further information about the software.
+The source code is available from <https://github.com/btq-ag/btq-core>.
+
+This is experimental software.
+Distributed under the MIT software license, see the accompanying file COPYING
+or <https://opensource.org/licenses/MIT>

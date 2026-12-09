@@ -1,0 +1,15 @@
+43dfe01d9 Fix hybrid ismine and the P2MR restore lock check
+ded4a0ba7 Make the Dilithium5 unit and functional checks compile and run
+95ac33b6f Merge pull request #249 from btq-ag/fix/f2-2-hybrid-leaf
+42357d883 psbt: verify cached schnorr halves, narrow the signmessage guard
+c15f56bfa p2mr: harden hybrid leaf parsing, let cosigners finish PSBTs
+472c8f7af Add opt-in hybrid Dilithium+schnorr P2MR leaf (Quarks F2.2)
+766cd1072 Add testnet genesis block mining and hardcode mined values
+67b251256 Merge bitcoin/bitcoin#28754: [26.x] Backports for rc2
+0046f3dc2 Merge bitcoin/bitcoin#28693: build: Include `config/bitcoin-config.h` explicitly in `util/trace.h`
+f4e96c29a Merge bitcoin/bitcoin#28691: refactor: Remove CBlockFileInfo::SetNull
+c2d4e40e4 Merge bitcoin/bitcoin#28651: Make miniscript GetWitnessSize accurate for tapscript
+744157ef1 Merge bitcoin/bitcoin#28602: descriptors: Disallow hybrid and uncompressed keys when inferring
+04265ba93 Merge bitcoin/bitcoin#26331: Implement `CCoinsViewErrorCatcher::HaveCoin` and check disk space periodically
+74c77825e test: Unit test for inferring scripts with hybrid and uncompressed keys
+f895f9701 test: Scripts with hybrid pubkeys are migrated to watchonly
