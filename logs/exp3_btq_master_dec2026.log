@@ -1,0 +1,65 @@
+2026-12-08T20:35:29.805000Z TestFramework (INFO): PRNG seed is: 1789965587715280893
+2026-12-08T20:35:29.806000Z TestFramework (DEBUG): Setting up network thread
+2026-12-08T20:35:30.509000Z TestFramework (INFO): Initializing test directory /tmp/btq_func_test_g16r10sm
+2026-12-08T20:35:30.511000Z TestFramework.node0 (DEBUG): btqd started, waiting for RPC to come up
+2026-12-08T20:35:30.769000Z TestFramework.node0 (DEBUG): RPC successfully started
+2026-12-08T20:35:30.880000Z TestFramework (INFO): CONTROLS: pure Schnorr leaf and pure Dilithium leaf in a depth-one P2MR tree
+2026-12-08T20:35:30.887000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.895000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.898000Z TestFramework (INFO):   METRIC {"label": "control_schnorr_leaf", "tree_depth": 1, "txid": "160c98ba34aa1daa8719f4848ba1bf13a43faddf3d1ede4d6cb90b8067ce0b8c", "total_bytes": 232, "witness_bytes": 136, "witness_items_bytes": [65, 34, 33], "node_size": 232, "node_vsize": 103, "node_weight": 1642}
+2026-12-08T20:35:30.899000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.902000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.904000Z TestFramework (INFO):   METRIC {"label": "control_dilithium_leaf", "tree_depth": 1, "txid": "5a6c9cb379d7391549c3b12df91c61ef4f2d169f985a1a2aa3b68e5380ca61a3", "total_bytes": 7361, "witness_bytes": 7265, "witness_items_bytes": [4628, 2596, 33], "node_size": 7361, "node_vsize": 549, "node_weight": 8771}
+2026-12-08T20:35:30.904000Z TestFramework (INFO): HYBRID: <dil_pk> CHECKSIGDILITHIUMVERIFY <xonly> CHECKSIG, plus a Dilithium recovery leaf
+2026-12-08T20:35:30.905000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.906000Z TestFramework (INFO):   negative cases, all against the SAME funded output
+2026-12-08T20:35:30.917000Z TestFramework (INFO):   rejected (Dilithium signature missing): mempool-script-verify-flag-failed (Script failed an OP_CHECKSIGVERIFY operation) (-26)
+2026-12-08T20:35:30.920000Z TestFramework (INFO):   rejected (Schnorr signature missing): mempool-script-verify-flag-failed (Script evaluated without error but finished with a false/empty top stack el
+2026-12-08T20:35:30.921000Z TestFramework (INFO):   rejected (both signatures missing): mempool-script-verify-flag-failed (Script failed an OP_CHECKSIGVERIFY operation) (-26)
+2026-12-08T20:35:30.925000Z TestFramework (INFO):   rejected (Dilithium signature from the wrong key): mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation) (-26)
+2026-12-08T20:35:30.929000Z TestFramework (INFO):   rejected (Schnorr signature from the wrong key): mempool-script-verify-flag-failed (Invalid Schnorr signature) (-26)
+2026-12-08T20:35:30.933000Z TestFramework (INFO):   rejected (signatures in the wrong order): mempool-script-verify-flag-failed (Non-canonical DER signature) (-26)
+2026-12-08T20:35:30.938000Z TestFramework (INFO):   rejected (valid signatures over the sibling leaf's sighash (replay)): mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(MULTI)SIG operation) (-26)
+2026-12-08T20:35:30.938000Z TestFramework (INFO):   the correct spend must still work on the same output
+2026-12-08T20:35:30.942000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.947000Z TestFramework (INFO):   METRIC {"label": "hybrid_leaf_schnorr_and_dilithium", "tree_depth": 1, "txid": "b173ee5e4291476e19b9736f989bf96de87fc0f15fef27773eb96f8fd14b3745", "total_bytes": 7461, "witness_bytes": 7365, "witness_items_bytes": [65, 4628, 2630, 33], "node_size": 7461, "node_vsize": 555, "node_weight": 8871}
+2026-12-08T20:35:30.947000Z TestFramework (INFO):   recovery (pure Dilithium) leaf of the same tree still spends
+2026-12-08T20:35:30.950000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.953000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.956000Z TestFramework (INFO):   METRIC {"label": "recovery_dilithium_leaf_in_hybrid_tree", "tree_depth": 1, "txid": "4b733de60782cc5ac946fc8f02fb66b9626a53be21c8dfbe18324b1d13513297", "total_bytes": 7361, "witness_bytes": 7265, "witness_items_bytes": [4628, 2596, 33], "node_size": 7361, "node_vsize": 549, "node_weight": 8771}
+2026-12-08T20:35:30.956000Z TestFramework (INFO): DEPTH ZERO (V-5): single-leaf tree, spend WITHOUT any signature
+2026-12-08T20:35:30.958000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.961000Z TestFramework (INFO):   RESULT depth-zero_anyone_can_spend=False (script-enforced, NOT the v0.12.0 rule)
+2026-12-08T20:35:30.961000Z TestFramework (INFO):   rejected: mempool-script-verify-flag-failed (Operation not valid with the current stack size) (-26)
+2026-12-08T20:35:30.961000Z TestFramework (INFO):   the same output must spend with a valid Dilithium signature
+2026-12-08T20:35:30.962000Z TestFramework.node0 (DEBUG): TestNode.generate() dispatches `generate` call to `generatetoaddress`
+2026-12-08T20:35:30.965000Z TestFramework (INFO):   METRIC {"label": "depth_zero_dilithium_leaf", "tree_depth": 0, "txid": "07cdc6db0e9ddcd5369b9dce51f42e133588666616ca20c9eb83f50fa16028da", "total_bytes": 7329, "witness_bytes": 7233, "witness_items_bytes": [4628, 2596, 1], "node_size": 7329, "node_vsize": 547, "node_weight": 8739}
+2026-12-08T20:35:30.965000Z TestFramework (INFO): Metrics written to $HOME/btq-core/hybrid_leaf_metrics.json
+2026-12-08T20:35:30.965000Z TestFramework (INFO): SUMMARY {"hybrid_leaf_spend_works": true, "hybrid_and_enforced": true, "depth_zero_anyone_can_spend": false}
+2026-12-08T20:35:30.965000Z TestFramework (INFO): POLICY PROBE (informational): hybrid spend under default relay policy
+2026-12-08T20:35:30.965000Z TestFramework.node0 (DEBUG): Stopping node
+2026-12-08T20:35:31.116000Z TestFramework.node0 (DEBUG): Node stopped
+2026-12-08T20:35:31.118000Z TestFramework.node0 (DEBUG): btqd started, waiting for RPC to come up
+2026-12-08T20:35:32.371000Z TestFramework (WARNING):   policy probe inconclusive: [node 0] btqd exited with status -9 during initialization. 
+2026-12-08T20:35:32.371000Z TestFramework (INFO): Hybrid-leaf lab test finished.
+2026-12-08T20:35:32.371000Z TestFramework (DEBUG): Closing down network thread
+2026-12-08T20:35:32.421000Z TestFramework (INFO): Stopping nodes
+2026-12-08T20:35:32.422000Z TestFramework.node0 (DEBUG): Stopping node
+Traceback (most recent call last):
+  File "$HOME/btq-core/test/functional/feature_p2mr_hybrid_leaf.py", line 365, in <module>
+    P2MRHybridLeafTest().main()
+  File "$HOME/btq-core/test/functional/test_framework/test_framework.py", line 153, in main
+    exit_code = self.shutdown()
+                ^^^^^^^^^^^^^^^
+  File "$HOME/btq-core/test/functional/test_framework/test_framework.py", line 307, in shutdown
+    self.stop_nodes()
+  File "$HOME/btq-core/test/functional/test_framework/test_framework.py", line 545, in stop_nodes
+    node.stop_node(wait=wait, wait_until_stopped=False)
+  File "$HOME/btq-core/test/functional/test_framework/test_node.py", line 348, in stop_node
+    self.stop(wait=wait)
+    ^^^^^^^^^
+  File "$HOME/btq-core/test/functional/test_framework/test_node.py", line 187, in __getattr__
+    assert self.rpc_connected and self.rpc is not None, self._node_msg("Error: no RPC connection")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [node 0] Error: no RPC connection
+[node 0] Cleaning up leftover process

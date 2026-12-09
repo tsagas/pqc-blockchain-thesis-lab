@@ -1,0 +1,48 @@
+=== THESIS LAB BATCH 6.1: APPLES-TO-APPLES C/ASM & RUST PHASE B+ CALIBRATION (Sat Dec  5 10:27:34 PM UTC 2026) ===
+
+--- 1. C/ASM ANCHORS (libsecp256k1 ECRECOVER & OpenSSL P-256 P256VERIFY) ---
+/tmp/bench_secp256k1.c: In function ‘main’:
+/tmp/bench_secp256k1.c:39:9: warning: ignoring return value of ‘secp256k1_ecdsa_recover’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   39 |         secp256k1_ecdsa_recover(ctx, &pub, &parsed, msg32);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C/ASM libsecp256k1 ECRECOVER (3000 gas)    |   37.30 +- 0.10 us | med=  36.86 us | iqr=  0.10 | p95=  39.98 | p99=  46.52
+C/ASM OpenSSL P-256 P256VERIFY (6900 gas)  |   51.19 +- 0.14 us | med=  50.76 us | iqr=  0.10 | p95=  53.13 | p99=  63.61
+
+--- 2. C ML-DSA MODES 2, 3, 5 (VALID, LATE-REJECT c_tilde[0]^=1, C ExpandA+tr) ---
+MODE=2 (|pk|=1312 B, |sig|=2420 B) | sanity: valid_rc=0, bad_c_tilde_rc=-1
+C Valid verify (compressed pk)             |   49.31 +- 0.11 us | med=  49.37 us | iqr=  1.01 | p95=  50.83 | p99=  60.61
+C Late-reject verify (c_tilde[0]^=1)       |   49.90 +- 0.10 us | med=  49.55 us | iqr=  0.22 | p95=  51.89 | p99=  57.47
+C Key Expansion Only (ExpandA + tr)        |   20.72 +- 0.04 us | med=  20.62 us | iqr=  0.06 | p95=  20.84 | p99=  23.32
+MODE=3 (|pk|=1952 B, |sig|=3309 B) | sanity: valid_rc=0, bad_c_tilde_rc=-1
+C Valid verify (compressed pk)             |   81.70 +- 0.71 us | med=  78.98 us | iqr=  1.67 | p95= 107.56 | p99= 144.81
+C Late-reject verify (c_tilde[0]^=1)       |   83.22 +- 0.79 us | med=  79.66 us | iqr=  0.80 | p95= 110.16 | p99= 149.62
+C Key Expansion Only (ExpandA + tr)        |   39.88 +- 0.29 us | med=  38.59 us | iqr=  0.37 | p95=  49.59 | p99=  63.87
+MODE=5 (|pk|=2592 B, |sig|=4627 B) | sanity: valid_rc=0, bad_c_tilde_rc=-1
+C Valid verify (compressed pk)             |  123.02 +- 0.12 us | med= 122.84 us | iqr=  0.80 | p95= 125.49 | p99= 130.64
+C Late-reject verify (c_tilde[0]^=1)       |  126.24 +- 0.87 us | med= 123.61 us | iqr=  1.23 | p95= 131.85 | p99= 205.67
+C Key Expansion Only (ExpandA + tr)        |   67.60 +- 0.36 us | med=  66.33 us | iqr=  0.38 | p95=  71.62 | p99= 104.29
+
+--- 3. SAME-SESSION RUST ANCHORS (k256, p256, sha3) ---
+=== EXPERIMENT 2 (PHASE B & B+): RUST ANCHORS & GAS CALIBRATION (N=1000, CORE-PINNED) ===
+Operation / Precompile Anchor                        |     Mean ± 95% CI |     Median |       IQR |        p95 |        p99
+------------------------------------------------------------------------------------------------------------------------
+0x01 ECRECOVER (secp256k1 recovery, 3000 gas)        |  130.08 ± 0.36 us |  129.21 us |   0.77 us |  132.51 us |  160.18 us
+0x100 P256VERIFY (EIP-7951 secp256r1, 6900 gas)      |  168.16 ± 0.09 us |  167.66 us |   0.74 us |  170.70 us |  173.76 us
+ML-DSA-44 Key Expansion Only (16x SHAKE128 + tr)     |   23.85 ± 0.02 us |   23.84 us |   0.20 us |   23.99 us |   25.69 us
+ML-DSA-65 Key Expansion Only (30x SHAKE128 + tr)     |   43.73 ± 0.09 us |   43.39 us |   0.19 us |   46.12 us |   51.48 us
+ML-DSA-87 Key Expansion Only (56x SHAKE128 + tr)     |   79.30 ± 0.07 us |   79.06 us |   0.28 us |   81.06 us |   83.49 us
+
+=== PHASE B+ GAS CALIBRATION TABLE (ANCHORED TO ECRECOVER = 3,000 GAS & EIP-7951 = 6,900 GAS) ===
+Precompile / Verification Path                 |  Median us | Ratio vs ECR |  Anchor: ECR 3k | Anchor: P256 6.9k |   EIP Proposed
+------------------------------------------------------------------------------------------------------------------------------
+ECRECOVER (0x01, secp256k1)                    |  129.21 us |        1.00x |        3000 gas |          5317 gas |       3000 gas
+P256VERIFY (0x100, EIP-7951)                   |  167.66 us |        1.30x |        3893 gas |          6900 gas |       6900 gas
+EIP-8051 ML-DSA-44 (0x12 Pre-Expanded 20.5KB)  |   28.57 us |        0.22x |         663 gas |          1176 gas |       4500 gas
+EIP-8355 ML-DSA-44 (0x12 Compressed Valid)     |   52.41 us |        0.41x |        1217 gas |          2157 gas |       6500 gas
+EIP-8355 ML-DSA-44 (0x12 Corrupted Reject)     |   49.12 us |        0.38x |        1140 gas |          2021 gas |       6500 gas
+EIP-8355 ML-DSA-65 (0x13 Compressed Valid)     |   90.57 us |        0.70x |        2103 gas |          3728 gas |       9000 gas
+EIP-8355 ML-DSA-65 (0x13 Corrupted Reject)     |   95.62 us |        0.74x |        2220 gas |          3935 gas |       9000 gas
+EIP-8355 ML-DSA-87 (0x14 Compressed Valid)     |  143.63 us |        1.11x |        3335 gas |          5911 gas |      13500 gas
+EIP-8355 ML-DSA-87 (0x14 Corrupted Reject)     |  142.75 us |        1.10x |        3314 gas |          5875 gas |      13500 gas
+
+Hybrid Domain-Separated Digest m': 0xe368949355e4e54eba46e6242772911e2c085d27ae8b6aeedef9ae7fbf8bc1d8

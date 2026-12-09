@@ -1,0 +1,23 @@
+=== THESIS LAB BATCH 3.2 REPORT: C & RUST PRECOMPILE CALIBRATION (Tue Oct 20 08:11:08 AM UTC 2026) ===
+
+--- ML-DSA 0.1.1 SIGNINGKEY / VERIFYINGKEY API ---
+106:    pub fn encode(&self) -> EncodedSignature<P> {
+115:    pub fn decode(enc: &EncodedSignature<P>) -> Option<Self> {
+130:impl<'a, P: MlDsaParams> TryFrom<&'a [u8]> for Signature<P> {
+
+--- BTQ-CORE C REFERENCE BENCHMARKS (MODES 2, 3, 5; N=1000, CORE-PINNED) ---
+Building and running mode 2...
+Signature length: 2420 bytes
+Valid verification: n=1000, min=49.484 us, median=52.410 us, mean=53.584 us, p95=65.966 us, stddev=6.397 us
+Corrupted-signature verification: n=1000, min=48.312 us, median=49.118 us, mean=50.831 us, p95=67.810 us, stddev=5.829 us
+Building and running mode 3...
+Signature length: 3309 bytes
+Valid verification: n=1000, min=85.483 us, median=90.574 us, mean=102.032 us, p95=152.612 us, stddev=22.893 us
+Corrupted-signature verification: n=1000, min=87.156 us, median=95.623 us, mean=108.569 us, p95=142.793 us, stddev=22.336 us
+Building and running mode 5...
+Signature length: 4627 bytes
+Valid verification: n=1000, min=137.362 us, median=143.630 us, mean=146.216 us, p95=158.874 us, stddev=11.709 us
+Corrupted-signature verification: n=1000, min=127.082 us, median=142.748 us, mean=143.931 us, p95=164.144 us, stddev=11.879 us
+
+--- RUST PRECOMPILE BENCHMARK ---
+Rust benchmark binary not found or not executable: $HOME/pq-thesis/target/release/pqc-precompile-bench

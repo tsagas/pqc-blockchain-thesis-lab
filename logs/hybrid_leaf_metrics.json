@@ -1,0 +1,86 @@
+{
+  "node_version_note": "btq-core v0.5.0-testnet (verify with btqd --version)",
+  "findings": {
+    "hybrid_leaf_spend_works": true,
+    "hybrid_and_enforced": true,
+    "depth_zero_anyone_can_spend": false
+  },
+  "metrics": [
+    {
+      "label": "control_schnorr_leaf",
+      "tree_depth": 1,
+      "txid": "160c98ba34aa1daa8719f4848ba1bf13a43faddf3d1ede4d6cb90b8067ce0b8c",
+      "total_bytes": 232,
+      "witness_bytes": 136,
+      "witness_items_bytes": [
+        65,
+        34,
+        33
+      ],
+      "node_size": 232,
+      "node_vsize": 103,
+      "node_weight": 1642
+    },
+    {
+      "label": "control_dilithium_leaf",
+      "tree_depth": 1,
+      "txid": "5a6c9cb379d7391549c3b12df91c61ef4f2d169f985a1a2aa3b68e5380ca61a3",
+      "total_bytes": 7361,
+      "witness_bytes": 7265,
+      "witness_items_bytes": [
+        4628,
+        2596,
+        33
+      ],
+      "node_size": 7361,
+      "node_vsize": 549,
+      "node_weight": 8771
+    },
+    {
+      "label": "hybrid_leaf_schnorr_and_dilithium",
+      "tree_depth": 1,
+      "txid": "b173ee5e4291476e19b9736f989bf96de87fc0f15fef27773eb96f8fd14b3745",
+      "total_bytes": 7461,
+      "witness_bytes": 7365,
+      "witness_items_bytes": [
+        65,
+        4628,
+        2630,
+        33
+      ],
+      "node_size": 7461,
+      "node_vsize": 555,
+      "node_weight": 8871
+    },
+    {
+      "label": "recovery_dilithium_leaf_in_hybrid_tree",
+      "tree_depth": 1,
+      "txid": "4b733de60782cc5ac946fc8f02fb66b9626a53be21c8dfbe18324b1d13513297",
+      "total_bytes": 7361,
+      "witness_bytes": 7265,
+      "witness_items_bytes": [
+        4628,
+        2596,
+        33
+      ],
+      "node_size": 7361,
+      "node_vsize": 549,
+      "node_weight": 8771
+    },
+    {
+      "label": "depth_zero_dilithium_leaf",
+      "tree_depth": 0,
+      "txid": "07cdc6db0e9ddcd5369b9dce51f42e133588666616ca20c9eb83f50fa16028da",
+      "total_bytes": 7329,
+      "witness_bytes": 7233,
+      "witness_items_bytes": [
+        4628,
+        2596,
+        1
+      ],
+      "node_size": 7329,
+      "node_vsize": 547,
+      "node_weight": 8739
+    }
+  ]
+}

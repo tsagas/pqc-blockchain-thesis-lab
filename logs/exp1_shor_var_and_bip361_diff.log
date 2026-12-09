@@ -1,0 +1,455 @@
+=== THESIS LAB BATCH 2 REPORT: EXP 1 & V-10/V-15 (Sun Oct 18 10:57:18 PM UTC 2026) ===
+
+--- BIP-361 FULL MASTER TEXT & 2-DOT DIFF VS LOPP (V-10) ---
+<pre>
+  BIP: 361
+  Layer: Consensus (soft fork)
+  Title: Post Quantum Migration and Legacy Signature Sunset
+  Authors: Jameson Lopp <jameson@lopp.net>
+           Christian Papathanasiou <cp@gcx.io>
+           Ian Smith <ianquantum2027@gmail.com>
+           Joe Ross <joeross7878@gmail.com>
+           Steve Vaile <steve@qsecdef.com>
+           Pierre-Luc Dallaire-Demers <pierre-luc@pauli.group>
+  Status: Draft
+  Type: Informational
+  Assigned: 2026-02-11
+  License: BSD-3-Clause
+  Requires: TBD Post Quantum Signature BIP
+</pre>
+
+== Introduction ==
+
+=== Abstract ===
+
+This proposal follows the implementation of any post-quantum (PQ) output type and introduces a pre-announced sunset of legacy ECDSA/Schnorr signatures. It turns quantum security into a private incentive: fail to upgrade and you will encounter additional friction to access your funds, creating a certainty where none previously existed.
+
+'''Phase A''': Disallows sending of any funds to quantum-vulnerable addresses, hastening the adoption of PQ address types.
+
+'''Phase B''': Restricts ECDSA/Schnorr spends by encumbering them with a quantum-safe rescue protocol, preventing theft of funds in quantum-vulnerable UTXOs. This is triggered by a well-publicized flag-day five years after activation.
+
+=== Copyright ===
+
+This document is licensed under the 3-clause BSD license.
+
+=== Motivation ===
+
+We seek to secure the value of the UTXO set and minimize incentives for quantum attacks. This proposal is radically different from any in Bitcoin's history just as the threat posed by quantum computing is radically different from any other threat in Bitcoin's history.  Never before has Bitcoin faced an existential threat to its cryptographic primitives. A successful quantum attack on Bitcoin would result in significant economic disruption and damage across the entire ecosystem. Beyond its impact on price, the ability of miners to provide network security may be significantly impacted.
+
+'''Accelerating quantum progress.'''
+
+NIST ratified three production-grade PQ signature schemes in 2024; academic road-maps now estimate a cryptographically-relevant quantum computer as early as 2027-2030, [https://www.mckinsey.com/~/media/mckinsey/business%20functions/mckinsey%20digital/our%20insights/the%20year%20of%20quantum%20from%20concept%20to%20reality%20in%202025/quantum-monitor-2025.pdf?shouldIndex=false per McKinsey].
+
+'''Quantum algorithms are rapidly improving'''
+
+The safety envelope is shrinking by dramatic increases in algorithms even if the pace of hardware improvements is slower. Algorithms are [https://security.googleblog.com/2025/05/tracking-cost-of-quantum-factori.html improving up to 20X], lowering the theoretical hardware requirements for breaking classical encryption.
+
+'''Bitcoin's exposed public keys.'''
+
+As of March 1, 2026, over 34% of all bitcoin have revealed a public key on-chain; those UTXOs could be stolen by an attacker with a sufficiently powerful quantum computer.
+
+'''We may not know the attack is underway.'''
+
+Quantum attackers could compute the private key for known public keys then transfer all funds weeks or months later, in a covert bleed to not alert chain watchers. Q-Day may be only known much later if the attack withholds broadcasting transactions in order to postpone revealing their capabilities.
+
+'''Private keys become public.'''
+
+Assuming that quantum computers are able to maintain their current trajectories and overcome existing engineering obstacles, there is a near certain chance that all P2PK (and other outputs with exposed pubkeys) private keys will be found and used to steal the funds.
+
+'''Impossible to know motivations.'''
+
+Prior to a quantum attack, it is impossible to know the motivations of the attacker.  An economically motivated attacker will try to remain undetected for as long as possible, while a malicious attacker will attempt to destroy as much value as possible.
+
+'''Upgrade inertia.'''
+
+Coordinating wallets, exchanges, miners and custodians historically takes years.
+
+The longer we postpone migration, the harder it becomes to coordinate wallets, exchanges, miners, and custodians. A clear, time-boxed pathway is the only credible defense.
+
+Coordinating distributed groups is more prone to delay, even if everyone has similar motivations. Historically, Bitcoin has been slow to adopt code changes, often taking multiple years to be approved.
+
+=== Benefits ===
+
+'''Resilience''': Bitcoin protocol remains secure for the foreseeable future without waiting for a last-minute emergency.
+
+'''Certainty''': Bitcoin users and stakeholders gain certainty that a plan is both in place and being implemented to effectively deal with the threat of quantum theft of bitcoin.
+
+'''Clarity''': A single, publicized timeline aligns the entire ecosystem (wallets, exchanges, hardware vendors).
+
+'''Supply Discipline''': Abandoned keys that never migrate remain unspendable, reducing supply, as [https://bitcointalk.org/index.php?topic=198.msg1647#msg1647as Satoshi described].
+
+== Specification ==
+
+{| class="wikitable"
+|- style="text-align:center;"
+! Phase
+! What Happens
+! Who Must Act
+! Time Horizon
+|-
+| A
+| Permitted sends are from legacy scripts to PQ scripts.
+| Everyone holding or accepting BTC.
+| 160,000 blocks (~3 years) after BIP-361 activation.
+|-
+| B
+| At a predetermined block height, nodes tighten requirements on verification of ECDSA/Schnorr.
+| Everyone holding or accepting BTC.
+| 2 years after Phase A activation.
+|}
+
+=== Rationale ===
+
+Even if Bitcoin is not a primary initial target of a cryptographically relevant quantum computer, widespread knowledge that such a computer exists and is capable of breaking Bitcoin’s cryptography will damage faith in the network.
+
+An attack on Bitcoin may not be economically motivated - an attacker may be politically or maliciously motivated and may attempt to destroy value and trust in Bitcoin rather than extract value.  There is no way to know in advance how, when, or why an attack may occur.  A defensive position must be taken well in advance of any attack.
+
+Bitcoin's current signatures (ECDSA/Schnorr) will be a tantalizing target: any UTXO that has ever exposed its public key on-chain could be stolen by a cryptographically relevant quantum computer.
+
+'''Existing Proposals (as of March 2026) are Insufficient. '''
+
+To date, no quantum related proposal provides protection against:
+
+1. Short-range attacks.
+
+2. Long-range attacks due to address re-use.
+
+3. Long-range attacks against already exposed public keys in P2PK or P2TR outputs.
+
+Any proposal that allows for the quantum theft of "lost" bitcoin is creating a redistribution dilemma. There are 3 types of proposals:
+
+1. Allow anyone to steal vulnerable coins, benefiting those who reach quantum capability earliest.
+
+2. Allow throttled theft of coins, which leads to RBF battles and ultimately miners subsidizing their revenue from quantum recovered coins.
+
+3. Allow no one to steal vulnerable coins.
+
+'''Minimizes attack surface'''
+
+By disallowing new spends to quantum vulnerable script types, we minimize the attack surface with each new UTXO.
+
+Upgrades to Bitcoin have historically taken many years; this will hasten and speed up the adoption of new quantum resistant script types.
+
+With a clear deadline, industry stakeholders will more readily upgrade existing infrastructure to ensure continuity of services.
+
+'''Minimizes loss of access to funds '''
+
+The new tighter verification conditions for using ECDSA and Schnorr to spend coins will be designed to rule out quantum attackers, but to permit spends from the authentic coin-holders. Such rescue protocols rely on asymmetry of knowledge between a quantum attacker and the authentic coin-holder. Any context where an asymmetry exists in favor of the authentic holder can theoretically be turned into a rescue protocol.
+
+For instance, most wallets built since its introduction in 2012 have used [[bip-0032.mediawiki|BIP-32]] to construct deterministic HD wallets which derive Bitcoin keypairs from a seed. Any BIP-32 wallet which uses a hardened derivation step in its key-paths can thus satisfy a rescue protocol which uses BIP-32 hardened key derivation to prove knowledge of a parent XPriv which a quantum attacker would be very unlikely to know. [https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI Current research on ZK-STARK-based rescue protocols] suggest proofs could be efficiently scaled, and [https://groups.google.com/g/bitcoindev/c/uUK6py0Yjq0/m/57bQJ3VSCQAJ commit/reveal protocols can likely do so even more efficiently] at the expense of a more challenging multi-step security model.
+
+It remains to be seen how much of the legacy Bitcoin supply can be theoretically covered by such rescue protocols. If one or more rescue protocols can be designed to cover the majority of the Bitcoin supply, then restricting ECDSA/Schnorr verification will be at most mildly confiscatory, and will come at little expense to the overall integrity of the Bitcoin network.
+
+{| class="wikitable"
+|- style="text-align:center;"
+! Stakeholder
+! Incentive to Upgrade
+|-
+| Miners
+| • Larger size PQ signatures along with incentive for users to migrate will create more demand for block space and thus higher fees collected by miners.<br /><br />• Post-Phase B, non-upgraded miners produce invalid blocks.<br /><br />• A quantum attack on Bitcoin will significantly devalue both their hardware and Bitcoin as a whole.
+|-
+| Institutional Holders
+| • Fiduciary duty: failing to act to prevent a quantum attack on Bitcoin would violate the fiduciary duty to shareholders.  <br /><br />• Demonstrating Bitcoin's ability to effectively mitigate emerging threats will prove Bitcoin to be an investment grade asset.
+|-
+| Exchanges & Custodians
+| • Concentrated risk: a quantum hack could bankrupt them overnight.<br /><br />• Early migration is cheap relative to potential losses, potential lawsuits over improper custody and reputational damage.
+|-
+| Individual Holders
+| • Peace of mind against theft and significant devaluation of holdings.<br /><br />• Sunset date creates a clear deadline and incentive to improve their security rather than an open-ended "some day" that invites procrastination.
+|-
+| Attackers
+| Economic incentive diminishes as sunset nears, stolen coins cannot be spent after Q-day.
+|}
+
+'''Key Insight''': As mentioned earlier, the proposal turns quantum security into a private incentive to upgrade.
+
+This is not an offensive attack, rather, it is defensive: our thesis is that the Bitcoin ecosystem wishes to defend itself and its interests against those who would prefer to do nothing and allow a malicious actor to destroy both value and trust.
+
+"Lost coins only make everyone else's coins worth slightly more. Think of it as a donation to everyone." - Satoshi Nakamoto
+
+If true, the corollary is:
+
+"Quantum recovered coins only make everyone else's coins worth less. Think of it as a theft from everyone."
+
+The timelines that we are proposing are meant to find the best balance between giving ample ability for account owners to migrate while maintaining the integrity of the overall ecosystem to avoid catastrophic attacks.
+
+=== Backward Compatibility ===
+
+As a series of soft forks, older nodes will continue to operate without modification. Non-upgraded nodes, however, will consider all post-quantum witness programs as anyone-can-spend scripts. They are strongly encouraged to upgrade in order to fully validate the new programs.
+
+Non-upgraded wallets can receive and send bitcoin from non-upgraded and upgraded wallets until Phase A. After Phase A, they can no longer receive from any other wallets and can only send to upgraded wallets.  After Phase B, both senders and receivers will require upgraded wallets.
+
+This BIP is also compatible with an "Hourglass" style BIP for spending P2PK encumbered funds, provided such a BIP has activated by the time Phase B activates. BIP-361 authors support Hourglass for P2PK because it's not currently believed possible to construct a rescue protocol for P2PK UTXOs, as no knowledge asymmetry is known.
+
+--- EXACT DIFF: LOPP BRANCH -> MASTER ---
+diff --git a/bip-0361.mediawiki b/bip-0361.mediawiki
+index 2b7fcf8..32d3358 100644
+--- a/bip-0361.mediawiki
++++ b/bip-0361.mediawiki
+@@ -23,9 +23,7 @@ This proposal follows the implementation of any post-quantum (PQ) output type an
+ 
+ '''Phase A''': Disallows sending of any funds to quantum-vulnerable addresses, hastening the adoption of PQ address types.
+ 
+-'''Phase B''': Renders ECDSA/Schnorr spends invalid, preventing all spending of funds in quantum-vulnerable UTXOs. This is triggered by a well-publicized flag-day five years after activation.
+-
+-'''Phase C''' (TBD): Pending further research, a separate BIP proposing a method to allow quantum safe recovery of legacy UTXOs, likely via zero knowledge proof of possession of a corresponding BIP-39 seed phrase.  
++'''Phase B''': Restricts ECDSA/Schnorr spends by encumbering them with a quantum-safe rescue protocol, preventing theft of funds in quantum-vulnerable UTXOs. This is triggered by a well-publicized flag-day five years after activation.
+ 
+ === Copyright ===
+ 
+@@ -33,7 +31,7 @@ This document is licensed under the 3-clause BSD license.
+ 
+ === Motivation ===
+ 
+-We seek to secure the value of the UTXO set and minimize incentives for quantum attacks. This proposal is radically different from any in Bitcoin's history just as the threat posed by quantum computing is radically different from any other threat in Bitcoin's history.  Never before has Bitcoin faced an existential threat to its cryptographic primitives. A successful quantum attack on Bitcoin would result in significant economic disruption and damage across the entire ecosystem. Beyond its impact on price, the ability of miners to provide network security may be significantly impacted. 
++We seek to secure the value of the UTXO set and minimize incentives for quantum attacks. This proposal is radically different from any in Bitcoin's history just as the threat posed by quantum computing is radically different from any other threat in Bitcoin's history.  Never before has Bitcoin faced an existential threat to its cryptographic primitives. A successful quantum attack on Bitcoin would result in significant economic disruption and damage across the entire ecosystem. Beyond its impact on price, the ability of miners to provide network security may be significantly impacted.
+ 
+ '''Accelerating quantum progress.'''
+ 
+@@ -45,7 +43,7 @@ The safety envelope is shrinking by dramatic increases in algorithms even if the
+ 
+ '''Bitcoin's exposed public keys.'''
+ 
+-As of March 1, 2026, over 34% of all bitcoin have revealed a public key on-chain; those UTXOs could be stolen by an attacker with a sufficiently powerful quantum computer.  
++As of March 1, 2026, over 34% of all bitcoin have revealed a public key on-chain; those UTXOs could be stolen by an attacker with a sufficiently powerful quantum computer.
+ 
+ '''We may not know the attack is underway.'''
+ 
+@@ -57,7 +55,7 @@ Assuming that quantum computers are able to maintain their current trajectories
+ 
+ '''Impossible to know motivations.'''
+ 
+-Prior to a quantum attack, it is impossible to know the motivations of the attacker.  An economically motivated attacker will try to remain undetected for as long as possible, while a malicious attacker will attempt to destroy as much value as possible.  
++Prior to a quantum attack, it is impossible to know the motivations of the attacker.  An economically motivated attacker will try to remain undetected for as long as possible, while a malicious attacker will attempt to destroy as much value as possible.
+ 
+ '''Upgrade inertia.'''
+ 
+@@ -71,15 +69,15 @@ Coordinating distributed groups is more prone to delay, even if everyone has sim
+ 
+ '''Resilience''': Bitcoin protocol remains secure for the foreseeable future without waiting for a last-minute emergency.
+ 
+-'''Certainty''': Bitcoin users and stakeholders gain certainty that a plan is both in place and being implemented to effectively deal with the threat of quantum theft of bitcoin.  
++'''Certainty''': Bitcoin users and stakeholders gain certainty that a plan is both in place and being implemented to effectively deal with the threat of quantum theft of bitcoin.
+ 
+ '''Clarity''': A single, publicized timeline aligns the entire ecosystem (wallets, exchanges, hardware vendors).
+ 
+-'''Supply Discipline''': Abandoned keys that never migrate remain unspendable, reducing supply, as [https://bitcointalk.org/index.php?topic=198.msg1647#msg1647as Satoshi described]. 
++'''Supply Discipline''': Abandoned keys that never migrate remain unspendable, reducing supply, as [https://bitcointalk.org/index.php?topic=198.msg1647#msg1647as Satoshi described].
+ 
+ == Specification ==
+ 
+-{| class="wikitable" 
++{| class="wikitable"
+ |- style="text-align:center;"
+ ! Phase
+ ! What Happens
+@@ -92,25 +90,20 @@ Coordinating distributed groups is more prone to delay, even if everyone has sim
+ | 160,000 blocks (~3 years) after BIP-361 activation.
+ |-
+ | B
+-| At a predetermined block height, nodes reject transactions that rely on ECDSA/Schnorr keys.
++| At a predetermined block height, nodes tighten requirements on verification of ECDSA/Schnorr.
+ | Everyone holding or accepting BTC.
+ | 2 years after Phase A activation.
+-|-
+-| C
+-| Users with frozen quantum vulnerable funds and a HD wallet seed phrase can construct a quantum safe proof to recover funds.
+-| Users who failed to migrate funds before Phase B.
+-| TBD pending research, demand, and consensus.
+ |}
+ 
+ === Rationale ===
+ 
+-Even if Bitcoin is not a primary initial target of a cryptographically relevant quantum computer, widespread knowledge that such a computer exists and is capable of breaking Bitcoin’s cryptography will damage faith in the network . 
++Even if Bitcoin is not a primary initial target of a cryptographically relevant quantum computer, widespread knowledge that such a computer exists and is capable of breaking Bitcoin’s cryptography will damage faith in the network.
+ 
+-An attack on Bitcoin may not be economically motivated - an attacker may be politically or maliciously motivated and may attempt to destroy value and trust in Bitcoin rather than extract value.  There is no way to know in advance how, when, or why an attack may occur.  A defensive position must be taken well in advance of any attack.  
++An attack on Bitcoin may not be economically motivated - an attacker may be politically or maliciously motivated and may attempt to destroy value and trust in Bitcoin rather than extract value.  There is no way to know in advance how, when, or why an attack may occur.  A defensive position must be taken well in advance of any attack.
+ 
+ Bitcoin's current signatures (ECDSA/Schnorr) will be a tantalizing target: any UTXO that has ever exposed its public key on-chain could be stolen by a cryptographically relevant quantum computer.
+ 
+-'''Existing Proposals (as of March 2026) are Insufficient. ''' 
++'''Existing Proposals (as of March 2026) are Insufficient. '''
+ 
+ To date, no quantum related proposal provides protection against:
+ 
+@@ -122,7 +115,7 @@ To date, no quantum related proposal provides protection against:
+ 
+ Any proposal that allows for the quantum theft of "lost" bitcoin is creating a redistribution dilemma. There are 3 types of proposals:
+ 
+-1. Allow anyone to steal vulnerable coins, benefitting those who reach quantum capability earliest.
++1. Allow anyone to steal vulnerable coins, benefiting those who reach quantum capability earliest.
+ 
+ 2. Allow throttled theft of coins, which leads to RBF battles and ultimately miners subsidizing their revenue from quantum recovered coins.
+ 
+@@ -130,17 +123,21 @@ Any proposal that allows for the quantum theft of "lost" bitcoin is creating a r
+ 
+ '''Minimizes attack surface'''
+ 
+-By disallowing new spends to quantum vulnerable script types, we minimize the attack surface with each new UTXO.  
++By disallowing new spends to quantum vulnerable script types, we minimize the attack surface with each new UTXO.
+ 
+-Upgrades to Bitcoin have historically taken many years; this will hasten and speed up the adoption of new quantum resistant script types. 
++Upgrades to Bitcoin have historically taken many years; this will hasten and speed up the adoption of new quantum resistant script types.
+ 
+-With a clear deadline, industry stakeholders will more readily upgrade existing infrastructure to ensure continuity of services.  
++With a clear deadline, industry stakeholders will more readily upgrade existing infrastructure to ensure continuity of services.
+ 
+ '''Minimizes loss of access to funds '''
+ 
+-Submitting a zero knowledge proof of possession of a BIP-39 seed phrase corresponding to a public key hash or script hash would provide a trustless means for legacy outputs to be spent in a quantum resistant manner, even after the sunset.
++The new tighter verification conditions for using ECDSA and Schnorr to spend coins will be designed to rule out quantum attackers, but to permit spends from the authentic coin-holders. Such rescue protocols rely on asymmetry of knowledge between a quantum attacker and the authentic coin-holder. Any context where an asymmetry exists in favor of the authentic holder can theoretically be turned into a rescue protocol.
++
++For instance, most wallets built since its introduction in 2012 have used [[bip-0032.mediawiki|BIP-32]] to construct deterministic HD wallets which derive Bitcoin keypairs from a seed. Any BIP-32 wallet which uses a hardened derivation step in its key-paths can thus satisfy a rescue protocol which uses BIP-32 hardened key derivation to prove knowledge of a parent XPriv which a quantum attacker would be very unlikely to know. [https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI Current research on ZK-STARK-based rescue protocols] suggest proofs could be efficiently scaled, and [https://groups.google.com/g/bitcoindev/c/uUK6py0Yjq0/m/57bQJ3VSCQAJ commit/reveal protocols can likely do so even more efficiently] at the expense of a more challenging multi-step security model.
++
++It remains to be seen how much of the legacy Bitcoin supply can be theoretically covered by such rescue protocols. If one or more rescue protocols can be designed to cover the majority of the Bitcoin supply, then restricting ECDSA/Schnorr verification will be at most mildly confiscatory, and will come at little expense to the overall integrity of the Bitcoin network.
+ 
+-{| class="wikitable" 
++{| class="wikitable"
+ |- style="text-align:center;"
+ ! Stakeholder
+ ! Incentive to Upgrade
+@@ -161,9 +158,9 @@ Submitting a zero knowledge proof of possession of a BIP-39 seed phrase correspo
+ | Economic incentive diminishes as sunset nears, stolen coins cannot be spent after Q-day.
+ |}
+ 
+-'''Key Insight''': As mentioned earlier, the proposal turns quantum security into a private incentive to upgrade.  
++'''Key Insight''': As mentioned earlier, the proposal turns quantum security into a private incentive to upgrade.
+ 
+-This is not an offensive attack, rather, it is defensive: our thesis is that the Bitcoin ecosystem wishes to defend itself and its interests against those who would prefer to do nothing and allow a malicious actor to destroy both value and trust.  
++This is not an offensive attack, rather, it is defensive: our thesis is that the Bitcoin ecosystem wishes to defend itself and its interests against those who would prefer to do nothing and allow a malicious actor to destroy both value and trust.
+ 
+ "Lost coins only make everyone else's coins worth slightly more. Think of it as a donation to everyone." - Satoshi Nakamoto
+ 
+@@ -171,12 +168,12 @@ If true, the corollary is:
+ 
+ "Quantum recovered coins only make everyone else's coins worth less. Think of it as a theft from everyone."
+ 
+-The timelines that we are proposing are meant to find the best balance between giving ample ability for account owners to migrate while maintaining the integrity of the overall ecosystem to avoid catastrophic attacks.  
++The timelines that we are proposing are meant to find the best balance between giving ample ability for account owners to migrate while maintaining the integrity of the overall ecosystem to avoid catastrophic attacks.
+ 
+ === Backward Compatibility ===
+ 
+ As a series of soft forks, older nodes will continue to operate without modification. Non-upgraded nodes, however, will consider all post-quantum witness programs as anyone-can-spend scripts. They are strongly encouraged to upgrade in order to fully validate the new programs.
+ 
+-Non-upgraded wallets can receive and send bitcoin from non-upgraded and upgraded wallets until Phase A. After Phase A, they can no longer receive from any other wallets and can only send to upgraded wallets.  After Phase B, both senders and receivers will require upgraded wallets. Phase C, if activated in conjunction with Phase B, may be soft forkable, otherwise it would likely require a loosening of consensus rules (a hard fork) to allow vulnerable funds to be recovered.
++Non-upgraded wallets can receive and send bitcoin from non-upgraded and upgraded wallets until Phase A. After Phase A, they can no longer receive from any other wallets and can only send to upgraded wallets.  After Phase B, both senders and receivers will require upgraded wallets.
+ 
+-Phase C is also compatible with an "Hourglass" style BIP for spending P2PK encumbered funds, provided such a BIP has activated by the time Phase C activates. BIP-361 authors support Hourglass for P2PK because it's not possible to construct a proof of HD wallet ownership for UTXOs created before BIP-32 existed.
+\ No newline at end of file
++This BIP is also compatible with an "Hourglass" style BIP for spending P2PK encumbered funds, provided such a BIP has activated by the time Phase B activates. BIP-361 authors support Hourglass for P2PK because it's not currently believed possible to construct a rescue protocol for P2PK UTXOs, as no knowledge asymmetry is known.
+
+--- BTQ-CORE HYBRID LEAF COMMIT 80c7c9c15 (V-15) ---
+commit 80c7c9c155bd67c298a6dd9bd2b365ab385c9316
+Author: barneychambers <barneychambers@hotmail.com>
+Date:   Wed Oct 7 10:08:06 2026 +0100
+
+    p2mr: harden hybrid leaf parsing, let cosigners finish PSBTs
+    
+    Review follow-ups on the F2.2 layer.
+    
+    - A wallet holding a key behind a P2MR leaf it does not track can now
+      cosign the PSBT: the wallet-level FillPSBT fallback collects key
+      requirements from the input's leaf scripts (bound to the witness
+      program at decode) and contributes whatever its keys allow. The
+      functional test runs both signer orders through broadcast.
+    - signmessagewithdilithium refuses addresses whose tree has a hybrid
+      leaf; a Dilithium-only signature proves less than the address implies.
+    - The dummy signature creator reserves a 65th byte for the explicit
+      sighash a P2MR schnorr signature always carries, so maximum-size
+      estimates no longer run one byte short per hybrid input.
+    - ParseHybridLeaf only accepts the canonical minimal-push encoding;
+      anything else fails MINIMALDATA at spend time and must not read as
+      signable. New tests for that and for an invalid x coordinate.
+    - InspectP2MRInput narrows the spent leaf using schnorr signatures too,
+      so a schnorr-half-only multi-leaf input reports partially_signed
+      instead of unknown_leaf.
+    - getnewp2mraddress/getnewhybridp2mraddress/sendtop2mr help and a
+      release note spell out that P2MR trees are not restored from the seed
+      or importwallet; only backupwallet copies them.
+
+ doc/release-notes-249.md                 | 25 +++++++++++++
+ src/psbt_dilithium.cpp                   |  5 +++
+ src/script/dilithium_leaf.cpp            |  5 +++
+ src/script/sign.cpp                      |  6 +++-
+ src/test/psbt_dilithium_tests.cpp        | 61 ++++++++++++++++++++++++++++++++
+ src/wallet/p2mr.cpp                      | 45 +++++++++++++++--------
+ src/wallet/p2mr.h                        |  8 +++++
+ src/wallet/rpc/p2mr.cpp                  | 15 ++++++--
+ src/wallet/wallet.cpp                    | 24 +++++++++++--
+ test/functional/wallet_dilithium_send.py | 40 +++++++++++++++++++++
+ 10 files changed, 213 insertions(+), 21 deletions(-)
+
+--- FOUNDRY EVM_VERSION HELP CHECK (D-3 / V-12) ---
+      --evm-version <VERSION>
+          The target EVM version
+
+      --optimize [<OPTIMIZE>]
+          Activate the Solidity optimizer
+          
+
+=== EXPERIMENT 1A: SHOR'S ALGORITHM RESOURCE & SENSITIVITY MODEL (secp256k1) ===
+Model                                  | Logical Q | Toffoli Gates | E2E Time (min) | Online Pre-Primed (min)
+------------------------------------------------------------------------------------------------------------
+Roetteler et al. (2017) [Baseline]     |     2,330 |      1.26e+11 |            N/A |                     N/A
+Schrottenloher (June 2026)             |     1,462 |      5.80e+07 |            N/A |                     N/A
+Google QAI (March 2026) - Low-Qubit    |     1,200 |      9.00e+07 |           23.0 |                    12.0
+Google QAI (March 2026) - Low-Gate     |     1,450 |      7.00e+07 |           18.0 |                     9.0
+IonQ (Sept 2026) - Walking Cat         |     1,457 |      3.90e+07 |       37,008.0 |                37,008.0
+
+--- Surface-Code Physical Qubit Sensitivity (2 * d^2 physical qubits per logical tile + routing/factory overhead) ---
+p=1.0e-03, d=25 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 1,936,728 | E2E:  19.2m | Online:   9.6m | BTC Mempool Win Prob:  38.4%
+p=1.0e-03, d=25 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 2,327,353 | E2E:  14.9m | Online:   7.5m | BTC Mempool Win Prob:  47.5%
+p=1.0e-03, d=27 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 2,259,000 | E2E:  20.7m | Online:  10.3m | BTC Mempool Win Prob:  35.5%
+p=1.0e-03, d=27 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 2,714,625 | E2E:  16.1m | Online:   8.1m | BTC Mempool Win Prob:  44.7%
+p=5.0e-04, d=21 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 1,366,555 | E2E:  16.1m | Online:   8.1m | BTC Mempool Win Prob:  44.7%
+p=5.0e-04, d=21 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 1,642,180 | E2E:  12.5m | Online:   6.3m | BTC Mempool Win Prob:  53.5%
+p=1.0e-04, d=15 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 697,222 | E2E:  11.5m | Online:   5.8m | BTC Mempool Win Prob:  56.3%
+p=1.0e-04, d=15 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 837,847 | E2E:   8.9m | Online:   4.5m | BTC Mempool Win Prob:  63.9%
+
+--- Trapped-Ion qLDPC Sensitivity (IonQ Walking Cat Architecture, 1457 Logical Qubits, 39M Toffoli) ---
+IonQ Baseline (p_2Q=1e-4, high-rate qLDPC, 40ms meas)   -> Phys Qubits: 19,397 | Runtime:  25.7 days | BTC Mempool Win Prob: 0.00e+00%
+Optimistic Ion Trap (p_2Q=5e-5, faster shuttling, 15ms) -> Phys Qubits: 16,756 | Runtime:   9.6 days | BTC Mempool Win Prob: 0.00e+00%
+Conservative Ion Trap (p_2Q=3e-4, lower rate qLDPC, 80ms) -> Phys Qubits: 32,054 | Runtime:  51.4 days | BTC Mempool Win Prob: 0.00e+00%
+
+=== EXPERIMENT 1B: ON-CHAIN VALUE AT RISK (VaR) SEGMENTATION (OCTOBER 2026) ===
+Total Circulating BTC Supply Analysed: 19,765,000 BTC
+Total Vector 1 (Immediately Exposed Public Keys on-chain): 6,265,000 BTC (31.70%)
+-------------------------------------------------------------------------------------------------------------------
+P2PK (Satoshi-era / early coinbase, raw pubkey in scriptPubKey)      |  1,720,000 BTC ( 8.70%) | Vector 1 (At-Rest Immediate)    
+P2TR (Taproot SegWit v1, 32B x-only tweaked pubkey in scriptPubKey)  |    220,000 BTC ( 1.11%) | Vector 1 (At-Rest Immediate)    
+Reused P2PKH / P2WPKH / P2SH (Pubkey revealed in prior spend input)  |  4,325,000 BTC (21.88%) | Vector 1 (At-Rest Immediate)    
+Unspent Single-Use P2PKH / P2WPKH (20B Hash160 only on-chain)        | 13,500,000 BTC (68.30%) | Vector 2 (On-Spend Mempool Only)
+
+=== EXPERIMENT 1A: SHOR'S ALGORITHM RESOURCE & SENSITIVITY MODEL (secp256k1) ===
+Model                                  | Logical Q | Toffoli Gates | E2E Time (min) | Online Pre-Primed (min)
+------------------------------------------------------------------------------------------------------------
+Roetteler et al. (2017) [Baseline]     |     2,330 |      1.26e+11 |            N/A |                     N/A
+Schrottenloher (June 2026)             |     1,462 |      5.80e+07 |            N/A |                     N/A
+Google QAI (March 2026) - Low-Qubit    |     1,200 |      9.00e+07 |           23.0 |                    12.0
+Google QAI (March 2026) - Low-Gate     |     1,450 |      7.00e+07 |           18.0 |                     9.0
+IonQ (Sept 2026) - Walking Cat         |     1,457 |      3.90e+07 |       37,008.0 |                37,008.0
+
+--- Surface-Code Physical Qubit Sensitivity (2 * d^2 physical qubits per logical tile + routing/factory overhead) ---
+p=1.0e-03, d=25 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 1,936,728 | E2E:  19.2m | Online:   9.6m | BTC Mempool Win Prob:  38.4%
+p=1.0e-03, d=25 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 2,327,353 | E2E:  14.9m | Online:   7.5m | BTC Mempool Win Prob:  47.5%
+p=1.0e-03, d=27 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 2,259,000 | E2E:  20.7m | Online:  10.3m | BTC Mempool Win Prob:  35.5%
+p=1.0e-03, d=27 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 2,714,625 | E2E:  16.1m | Online:   8.1m | BTC Mempool Win Prob:  44.7%
+p=5.0e-04, d=21 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 1,366,555 | E2E:  16.1m | Online:   8.1m | BTC Mempool Win Prob:  44.7%
+p=5.0e-04, d=21 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 1,642,180 | E2E:  12.5m | Online:   6.3m | BTC Mempool Win Prob:  53.5%
+p=1.0e-04, d=15 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 697,222 | E2E:  11.5m | Online:   5.8m | BTC Mempool Win Prob:  56.3%
+p=1.0e-04, d=15 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 837,847 | E2E:   8.9m | Online:   4.5m | BTC Mempool Win Prob:  63.9%
+
+--- Trapped-Ion qLDPC Sensitivity (IonQ Walking Cat Architecture, 1457 Logical Qubits, 39M Toffoli) ---
+IonQ Baseline (p_2Q=1e-4, high-rate qLDPC, 40ms meas)   -> Phys Qubits: 19,397 | Runtime:  25.7 days | BTC Mempool Win Prob: 0.00e+00%
+Optimistic Ion Trap (p_2Q=5e-5, faster shuttling, 15ms) -> Phys Qubits: 16,756 | Runtime:   9.6 days | BTC Mempool Win Prob: 0.00e+00%
+Conservative Ion Trap (p_2Q=3e-4, lower rate qLDPC, 80ms) -> Phys Qubits: 32,054 | Runtime:  51.4 days | BTC Mempool Win Prob: 0.00e+00%
+
+=== EXPERIMENT 1B: ON-CHAIN VALUE AT RISK (VaR) SEGMENTATION (OCTOBER 2026) ===
+Total Circulating BTC Supply Analysed: 19,765,000 BTC
+Total Vector 1 (Immediately Exposed Public Keys on-chain): 6,265,000 BTC (31.70%)
+-------------------------------------------------------------------------------------------------------------------
+P2PK (Satoshi-era / early coinbase, raw pubkey in scriptPubKey)      |  1,720,000 BTC ( 8.70%) | Vector 1 (At-Rest Immediate)    
+P2TR (Taproot SegWit v1, 32B x-only tweaked pubkey in scriptPubKey)  |    220,000 BTC ( 1.11%) | Vector 1 (At-Rest Immediate)    
+Reused P2PKH / P2WPKH / P2SH (Pubkey revealed in prior spend input)  |  4,325,000 BTC (21.88%) | Vector 1 (At-Rest Immediate)    
+Unspent Single-Use P2PKH / P2WPKH (20B Hash160 only on-chain)        | 13,500,000 BTC (68.30%) | Vector 2 (On-Spend Mempool Only)

@@ -1,0 +1,12 @@
+Scheme / Output Type                               | Wit B |    vSize | BTC WU | Tx/Blk |   TPS
+-----------------------------------------------------------------------------------------------
+P2TR Key-Path Baseline (BIP-341)                   |    66 |  154.0vB |    616 |   6493 | 10.82
+P2MR Pure Schnorr (Depth-1, SIGHASH_DEFAULT)       |   135 |  171.2vB |    685 |   5839 |  9.73
+P2MR + P-521 Leaf (Dec 7 pre-Tripwire, raw sig)    |   240 |  197.5vB |    790 |   5063 |  8.44
+P2MR + P-521 Leaf (Dec 7 pre-Tripwire, DER sig)    |   247 |  199.2vB |    797 |   5018 |  8.36
+P2MR SHRINCS Stateful Min (Depth-1, 548B sig)      |   650 |  300.0vB |   1200 |   3333 |  5.55
+P2MR Pure ML-DSA-44 (Depth-1, 2421B sig)           |  3778 | 1082.0vB |   4328 |    924 |  1.54
+P2MR Hybrid AND: ML-DSA-44 + Schnorr (Depth-1)     |  3878 | 1107.0vB |   4428 |    903 |  1.50
+P2MR SHRINCS Stateful Max (Depth-1, 4619B sig)     |  4721 | 1317.8vB |   5271 |    758 |  1.26
+P2MR Hybrid AND: ML-DSA-65 + Schnorr (Depth-1)     |  5407 | 1489.2vB |   5957 |    671 |  1.12
+P2MR SHRINCS Stateless Fallback (post-Tripwire)    |  5879 | 1607.2vB |   6429 |    622 |  1.04

@@ -1,0 +1,1346 @@
+=== THESIS LAB BATCH 5.2 REPORT: BTQ-CORE BUILD & P2MR TESTS (Tue Oct 20 09:24:28 PM UTC 2026) ===
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'build-aux/m4'.
+libtoolize: copying file 'build-aux/m4/libtool.m4'
+libtoolize: copying file 'build-aux/m4/ltoptions.m4'
+libtoolize: copying file 'build-aux/m4/ltsugar.m4'
+libtoolize: copying file 'build-aux/m4/ltversion.m4'
+libtoolize: copying file 'build-aux/m4/lt~obsolete.m4'
+configure.ac:39: installing 'build-aux/ar-lib'
+configure.ac:37: installing 'build-aux/compile'
+configure.ac:24: installing 'build-aux/config.guess'
+configure.ac:24: installing 'build-aux/config.sub'
+configure.ac:27: installing 'build-aux/install-sh'
+configure.ac:27: installing 'build-aux/missing'
+Makefile.am: installing 'build-aux/depcomp'
+parallel-tests: installing 'build-aux/test-driver'
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'build-aux/m4'.
+libtoolize: copying file 'build-aux/m4/libtool.m4'
+libtoolize: copying file 'build-aux/m4/ltoptions.m4'
+libtoolize: copying file 'build-aux/m4/ltsugar.m4'
+libtoolize: copying file 'build-aux/m4/ltversion.m4'
+libtoolize: copying file 'build-aux/m4/lt~obsolete.m4'
+configure.ac:124: installing 'build-aux/compile'
+configure.ac:51: installing 'build-aux/config.guess'
+configure.ac:51: installing 'build-aux/config.sub'
+configure.ac:58: installing 'build-aux/install-sh'
+configure.ac:58: installing 'build-aux/missing'
+src/Makefile.am: installing 'build-aux/depcomp'
+parallel-tests: installing 'build-aux/test-driver'
+checking for pkg-config... /usr/bin/pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... no
+checking for mawk... mawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether to enable maintainer-specific portions of Makefiles... yes
+checking whether make supports nested variables... (cached) yes
+checking for g++... g++
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C++... yes
+checking whether g++ accepts -g... yes
+checking for g++ option to enable C++11 features... none needed
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of g++... gcc3
+checking whether g++ supports C++17 features with -std=c++17... yes
+checking whether the compiler supports GNU Objective C++... no
+checking whether g++ -std=c++17 accepts -g... no
+checking dependency style of g++ -std=c++17... gcc3
+checking how to print strings... printf
+checking for gcc... gcc
+checking whether the compiler supports GNU C... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to enable C11 features... none needed
+checking whether gcc understands -c and -o together... yes
+checking dependency style of gcc... gcc3
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for ar... ar
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking how to run the C++ preprocessor... g++ -std=c++17 -E
+checking for ld used by g++ -std=c++17... /usr/bin/ld -m elf_x86_64
+checking if the linker (/usr/bin/ld -m elf_x86_64) is GNU ld... yes
+checking whether the g++ -std=c++17 linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking for g++ -std=c++17 option to produce PIC... -fPIC -DPIC
+checking if g++ -std=c++17 PIC flag -fPIC -DPIC works... yes
+checking if g++ -std=c++17 static flag -static works... yes
+checking if g++ -std=c++17 supports -c -o file.o... yes
+checking if g++ -std=c++17 supports -c -o file.o... (cached) yes
+checking whether the g++ -std=c++17 linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking dynamic linker characteristics... (cached) GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking for ar... /usr/bin/ar
+checking for gcov... /usr/bin/gcov
+checking for llvm-cov... no
+checking for lcov... no
+checking for python3.8... no
+checking for python3.9... no
+checking for python3.10... no
+checking for python3.11... no
+checking for python3.12... /usr/bin/python3.12
+checking for genhtml... no
+checking for git... /usr/bin/git
+checking for ccache... no
+checking for xgettext... no
+checking for hexdump... /usr/bin/hexdump
+checking for objcopy... /usr/bin/objcopy
+checking for doxygen... no
+checking whether C++ compiler accepts -Werror... yes
+checking whether the linker accepts -Wl,--fatal-warnings... yes
+checking whether C++ compiler accepts -Wall... yes
+checking whether C++ compiler accepts -Wextra... yes
+checking whether C++ compiler accepts -Wgnu... no
+checking whether C++ compiler accepts -Wformat -Wformat-security... yes
+checking whether C++ compiler accepts -Wvla... yes
+checking whether C++ compiler accepts -Wshadow-field... no
+checking whether C++ compiler accepts -Wthread-safety... no
+checking whether C++ compiler accepts -Wloop-analysis... no
+checking whether C++ compiler accepts -Wredundant-decls... yes
+checking whether C++ compiler accepts -Wunused-member-function... no
+checking whether C++ compiler accepts -Wdate-time... yes
+checking whether C++ compiler accepts -Wconditional-uninitialized... no
+checking whether C++ compiler accepts -Wduplicated-branches... yes
+checking whether C++ compiler accepts -Wduplicated-cond... yes
+checking whether C++ compiler accepts -Wlogical-op... yes
+checking whether C++ compiler accepts -Woverloaded-virtual... yes
+checking whether C++ compiler accepts -Wsuggest-override... yes
+checking whether C++ compiler accepts -Wunreachable-code-loop-increment... no
+checking whether C++ compiler accepts -Wimplicit-fallthrough... yes
+checking whether C++ compiler accepts -Wdocumentation... no
+checking whether C++ compiler accepts -Wunused-parameter... yes
+checking whether C++ compiler accepts -Wself-assign... no
+checking whether C++ compiler accepts -fno-extended-identifiers... yes
+checking whether C++ compiler accepts -fstack-reuse=none... yes
+checking whether C++ compiler accepts -msse4.2... yes
+checking whether C++ compiler accepts -msse4.1... yes
+checking whether C++ compiler accepts -mavx -mavx2... yes
+checking whether C++ compiler accepts -msse4 -msha... yes
+checking whether C++ compiler accepts -mpclmul... yes
+checking for SSE4.2 intrinsics... yes
+checking for SSE4.1 intrinsics... yes
+checking for AVX2 intrinsics... yes
+checking for x86 SHA-NI intrinsics... yes
+checking whether C++ compiler accepts -march=armv8-a+crc+crypto... no
+checking whether C++ compiler accepts -march=armv8-a+crypto... no
+checking for ARMv8 CRC32 intrinsics... no
+checking for ARMv8 SHA-NI intrinsics... no
+checking whether byte ordering is bigendian... no
+checking how to run the C preprocessor... gcc -E
+checking whether gcc is Clang... no
+checking whether pthreads work with "-pthread" and "-lpthread"... yes
+checking for joinable pthread attribute... PTHREAD_CREATE_JOINABLE
+checking whether more special flags are required for pthreads... no
+checking for PTHREAD_PRIO_INHERIT... yes
+checking whether std::atomic can be used without link library... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for g++ -std=c++17 options needed to detect all undeclared functions... none needed
+checking whether strerror_r is declared... yes
+checking whether strerror_r returns char *... yes
+checking whether C++ compiler accepts -fPIC... yes
+checking whether C++ compiler accepts -Wstack-protector... yes
+checking whether C++ compiler accepts -fstack-protector-all... yes
+checking whether C++ compiler accepts -fcf-protection=full... yes
+checking whether C++ compiler accepts -fstack-clash-protection... yes
+checking whether C++ preprocessor accepts -D_FORTIFY_SOURCE=3... yes
+checking whether C++ preprocessor accepts -U_FORTIFY_SOURCE... yes
+checking whether the linker accepts -Wl,--enable-reloc-section... no
+checking whether the linker accepts -Wl,--dynamicbase... no
+checking whether the linker accepts -Wl,--nxcompat... no
+checking whether the linker accepts -Wl,--high-entropy-va... no
+checking whether the linker accepts -Wl,-z,relro... yes
+checking whether the linker accepts -Wl,-z,now... yes
+checking whether the linker accepts -Wl,-z,separate-code... yes
+checking whether the linker accepts -fPIE -pie... yes
+checking whether C compiler accepts -Wstack-protector... yes
+checking whether C compiler accepts -fstack-protector-all... yes
+checking whether C compiler accepts -fcf-protection=full... yes
+checking whether C compiler accepts -fstack-clash-protection... yes
+checking for endian.h... yes
+checking for sys/endian.h... no
+checking for byteswap.h... yes
+checking for sys/select.h... yes
+checking for sys/prctl.h... yes
+checking for sys/sysctl.h... no
+checking for vm/vm_param.h... no
+checking for sys/vmmeter.h... no
+checking for sys/resources.h... no
+checking whether getifaddrs is declared... yes
+checking whether ifaddrs funcs can be used without link library... yes
+checking whether freeifaddrs is declared... yes
+checking whether ifaddrs funcs can be used without link library... yes
+checking whether fork is declared... yes
+checking whether setsid is declared... yes
+checking whether pipe2 is declared... yes
+checking for timingsafe_bcmp... no
+checking whether le16toh is declared... yes
+checking whether le32toh is declared... yes
+checking whether le64toh is declared... yes
+checking whether htole16 is declared... yes
+checking whether htole32 is declared... yes
+checking whether htole64 is declared... yes
+checking whether be16toh is declared... yes
+checking whether be32toh is declared... yes
+checking whether be64toh is declared... yes
+checking whether htobe16 is declared... yes
+checking whether htobe32 is declared... yes
+checking whether htobe64 is declared... yes
+checking whether bswap_16 is declared... yes
+checking whether bswap_32 is declared... yes
+checking whether bswap_64 is declared... yes
+checking for __builtin_clzl... yes
+checking for __builtin_clzll... yes
+checking for getmemoryinfo... yes
+checking for mallopt M_ARENA_MAX... yes
+checking for posix_fallocate... yes
+checking for default visibility attribute... yes
+checking for dllexport attribute... no
+checking for thread_local support... yes
+checking for gmtime_r... yes
+checking for Linux getrandom function... yes
+checking for getentropy via sys/random.h... yes
+checking for sysctl... no
+checking for sysctl KERN_ARND... no
+checking for if type char equals int8_t... no
+checking for fdatasync... yes
+checking for F_FULLFSYNC... no
+checking for O_CLOEXEC... yes
+checking for __builtin_prefetch... yes
+checking for _mm_prefetch... yes
+checking for strong getauxval support in the system headers... yes
+checking for std::system... yes
+checking for ::_wsystem... no
+checking whether to build BTQ Core GUI... no
+checking whether main function is needed for fuzz binary... checking whether the linker accepts ... no
+yes
+checking for __builtin_mul_overflow... yes
+checking for Berkeley DB C++ headers... no
+configure: WARNING: libdb_cxx headers missing
+configure: WARNING: BTQ Core requires this library for BDB (legacy) wallet support
+configure: WARNING: Passing --without-bdb will suppress this warning
+checking for sqlite3 >= 3.7.17... yes
+checking whether to build wallet with support for sqlite... yes
+checking whether Userspace, Statically Defined Tracing tracepoints are supported... no
+checking for miniupnpc/miniupnpc.h... no
+checking for miniupnpc/upnpcommands.h... no
+checking for miniupnpc/upnperrors.h... no
+checking for natpmp.h... no
+checking for Boost headers >= 1.64.0 (106400)... yes
+checking whether C++ preprocessor accepts -DBOOST_NO_CXX98_FUNCTION_BASE... yes
+checking whether Boost.Process can be used... yes
+checking for libevent >= 2.1.8... yes
+checking for libevent_pthreads >= 2.1.8... yes
+checking if evhttp_connection_get_peer expects const char**... no
+checking for libzmq >= 4... no
+configure: WARNING: libzmq version 4.x or greater not found, disabling
+checking for libmultiprocess... no
+checking whether to build btqd... yes
+checking whether to build btq-cli... yes
+checking whether to build btq-tx... yes
+checking whether to build btq-wallet... yes
+checking whether to build btq-util... yes
+checking whether to build experimental btq-chainstate... no
+checking whether to build libraries... yes
+checking if ccache should be used... no
+checking if wallet should be enabled... yes
+checking whether to build with support for UPnP... no
+checking whether to build with support for NAT-PMP... no
+checking whether to build test_btq... yes
+checking whether to reduce exports... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating libbtqconsensus.pc
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating doc/man/Makefile
+config.status: creating share/setup.nsi
+config.status: creating share/qt/Info.plist
+config.status: creating test/config.ini
+config.status: creating contrib/devtools/split-debug.sh
+config.status: creating src/config/btq-config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+=== configuring in src/secp256k1 ($HOME/pq-thesis/btc-lab/btq-core/src/secp256k1)
+configure: running /bin/bash ./configure --disable-option-checking '--prefix=/usr/local'  '--without-gui' '--disable-bench' '--disable-shared' '--with-pic' '--enable-benchmark=no' '--enable-module-recovery' '--disable-module-ecdh' --cache-file=/dev/null --srcdir=.
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... no
+checking for mawk... mawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for gcc... gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to enable C11 features... none needed
+checking whether gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of gcc... gcc3
+checking dependency style of gcc... gcc3
+checking for ar... ar
+checking the archiver (ar) interface... ar
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by gcc... /usr/bin/ld
+checking if the linker (/usr/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/nm -B
+checking the name lister (/usr/bin/nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to x86_64-pc-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/bin/ld option to reload object files... -r
+checking for file... file
+checking for objdump... objdump
+checking how to recognize dependent libraries... pass_all
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for archiver @FILE support... @
+checking for strip... strip
+checking for ranlib... ranlib
+checking command to parse /usr/bin/nm -B output from gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if gcc supports -fno-rtti -fno-exceptions... no
+checking for gcc option to produce PIC... -fPIC -DPIC
+checking if gcc PIC flag -fPIC -DPIC works... yes
+checking if gcc static flag -static works... yes
+checking if gcc supports -c -o file.o... yes
+checking if gcc supports -c -o file.o... (cached) yes
+checking whether the gcc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... no
+checking whether to build static libraries... yes
+checking if gcc supports -Werror... yes
+checking if gcc supports -std=c89 -pedantic -Wno-long-long -Wnested-externs -Wshadow -Wstrict-prototypes -Wundef... yes
+checking if gcc supports -Wno-overlength-strings... yes
+checking if gcc supports -Wall... yes
+checking if gcc supports -Wno-unused-function... yes
+checking if gcc supports -Wextra... yes
+checking if gcc supports -Wcast-align... yes
+checking if gcc supports -Wcast-align=strict... yes
+checking if gcc supports -Wconditional-uninitialized... no
+checking if gcc supports -Wreserved-identifier... no
+checking if gcc supports -fvisibility=hidden... yes
+checking for valgrind support... 
+checking for x86_64 assembly availability... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating libsecp256k1.pc
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+Build Options:
+  with external callbacks = no
+  with benchmarks         = no
+  with tests              = yes
+  with ctime tests        = no
+  with coverage           = no
+  with examples           = no
+  module ecdh             = no
+  module recovery         = yes
+  module extrakeys        = yes
+  module schnorrsig       = yes
+  module ellswift         = yes
+
+  asm                     = x86_64
+  ecmult window size      = 15
+  ecmult gen prec. bits   = 4
+
+  valgrind                = no
+  CC                      = gcc
+  CPPFLAGS                = 
+  SECP_CFLAGS             = -O2  -std=c89 -pedantic -Wno-long-long -Wnested-externs -Wshadow -Wstrict-prototypes -Wundef -Wno-overlength-strings -Wall -Wno-unused-function -Wextra -Wcast-align -Wcast-align=strict -fvisibility=hidden 
+  CFLAGS                  = -g -O2
+  LDFLAGS                 = 
+
+Options used to compile and link:
+  external signer = yes
+  multiprocess    = no
+  with libs       = yes
+  with wallet     = yes
+    with sqlite   = yes
+    with bdb      = no
+  with gui / qt   = no
+  with zmq        = no
+  with test       = yes
+  with fuzz binary = yes
+  with bench      = no
+  with upnp       = no
+  with natpmp     = no
+  use asm         = yes
+  USDT tracing    = no
+  sanitizers      = 
+  debug enabled   = no
+  gprof enabled   = no
+  werror          = no
+  LTO             = no
+
+  target os       = linux-gnu
+  build os        = linux-gnu
+
+  CC              = gcc
+  CFLAGS          =  -Wstack-protector -fstack-protector-all -fcf-protection=full -fstack-clash-protection -pthread -g -O2
+  CPPFLAGS        =   -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3  -DHAVE_BUILD_INFO -DPROVIDE_FUZZ_MAIN_FUNCTION 
+  CXX             = g++ -std=c++17
+  CXXFLAGS        =    -Wstack-protector -fstack-protector-all -fcf-protection=full -fstack-clash-protection  -Wall -Wextra -Wformat -Wformat-security -Wvla -Wredundant-decls -Wdate-time -Wduplicated-branches -Wduplicated-cond -Wlogical-op -Woverloaded-virtual -Wsuggest-override -Wimplicit-fallthrough  -Wno-unused-parameter    -fno-extended-identifiers -fstack-reuse=none -g -O2
+  LDFLAGS         =  -lpthread  -Wl,-z,relro -Wl,-z,now -Wl,-z,separate-code -pie   
+  AR              = /usr/bin/ar
+  ARFLAGS         = cr
+
+Making all in src
+make[1]: Entering directory '$HOME/pq-thesis/btc-lab/btq-core/src'
+make[2]: Entering directory '$HOME/pq-thesis/btc-lab/btq-core/src'
+  CXX      libbtq_node_a-addrdb.o
+  CXX      libbtq_node_a-addrman.o
+  CXX      libbtq_node_a-banman.o
+  CXX      btqd-btqd.o
+  CXX      libbtq_node_a-bip324.o
+  CXX      libbtq_node_a-blockencodings.o
+  CXX      libbtq_node_a-blockfilter.o
+  CXX      libbtq_node_a-chain.o
+  CXX      libbtq_node_a-dbwrapper.o
+  CXX      libbtq_node_a-deploymentstatus.o
+  CXX      libbtq_node_a-flatfile.o
+  CXX      libbtq_node_a-headerssync.o
+  CXX      libbtq_node_a-httprpc.o
+  CXX      libbtq_node_a-httpserver.o
+  CXX      libbtq_node_a-i2p.o
+  CXX      libbtq_node_a-init.o
+  CXX      libbtq_node_a-mapport.o
+  CXX      libbtq_node_a-net.o
+  CXX      libbtq_node_a-net_processing.o
+  CXX      libbtq_node_a-netgroup.o
+  CXX      libbtq_node_a-noui.o
+  CXX      libbtq_node_a-pow.o
+  CXX      libbtq_node_a-rest.o
+  CXX      libbtq_node_a-shutdown.o
+  CXX      libbtq_node_a-signet.o
+  CXX      libbtq_node_a-timedata.o
+  CXX      libbtq_node_a-torcontrol.o
+  CXX      libbtq_node_a-txdb.o
+  CXX      libbtq_node_a-txmempool.o
+  CXX      libbtq_node_a-txorphanage.o
+  CXX      libbtq_node_a-txrequest.o
+  CXX      libbtq_node_a-validation.o
+  CXX      libbtq_node_a-validationinterface.o
+  CXX      libbtq_node_a-versionbits.o
+  CXX      wallet/libbtq_wallet_a-scriptpubkeyman.o
+  CXX      wallet/libbtq_wallet_a-spend.o
+  CXX      wallet/libbtq_wallet_a-transaction.o
+  CXX      wallet/libbtq_wallet_a-wallet.o
+  CXX      wallet/libbtq_wallet_a-walletdb.o
+  CXX      wallet/libbtq_wallet_a-walletutil.o
+  CXX      wallet/libbtq_wallet_a-coinselection.o
+  CXX      wallet/libbtq_wallet_a-sqlite.o
+  CXX      libbtq_common_a-addresstype.o
+  CXX      libbtq_common_a-base58.o
+  CXX      libbtq_common_a-bech32.o
+  CXX      libbtq_common_a-chainparams.o
+  CXX      libbtq_common_a-coins.o
+  CXX      libbtq_common_a-compressor.o
+  CXX      libbtq_common_a-core_read.o
+  CXX      libbtq_common_a-core_write.o
+  CXX      libbtq_common_a-deploymentinfo.o
+  CXX      libbtq_common_a-external_signer.o
+  CXX      init/libbtq_common_a-common.o
+  CXX      kernel/libbtq_common_a-chainparams.o
+  CXX      libbtq_common_a-key.o
+  CXX      libbtq_common_a-key_io.o
+  CXX      libbtq_common_a-merkleblock.o
+  CXX      libbtq_common_a-net_types.o
+  CXX      libbtq_common_a-netaddress.o
+  CXX      libbtq_common_a-netbase.o
+  CXX      libbtq_common_a-net_permissions.o
+  CXX      libbtq_common_a-outputtype.o
+  CXX      policy/libbtq_common_a-feerate.o
+  CXX      policy/libbtq_common_a-policy.o
+  CXX      libbtq_common_a-protocol.o
+  CXX      libbtq_common_a-psbt.o
+  CXX      libbtq_common_a-psbt_dilithium.o
+  CXX      rpc/libbtq_common_a-external_signer.o
+  CXX      rpc/libbtq_common_a-rawtransaction_util.o
+  CXX      rpc/libbtq_common_a-request.o
+  CXX      rpc/libbtq_common_a-util.o
+  CXX      libbtq_common_a-scheduler.o
+  CXX      script/libbtq_common_a-descriptor.o
+  CXX      script/libbtq_common_a-dilithium_leaf.o
+  CXX      script/libbtq_common_a-miniscript.o
+  CXX      script/libbtq_common_a-sign.o
+  CXX      script/libbtq_common_a-signingprovider.o
+  CXX      script/libbtq_common_a-solver.o
+  CXX      libbtq_common_a-warnings.o
+  CXX      common/libbtq_common_a-url.o
+  CXX      libbtq_util_a-chainparamsbase.o
+  GEN      obj/build.h
+  CXX      libbtq_util_a-logging.o
+  CXX      libbtq_util_a-random.o
+  CXX      libbtq_util_a-randomenv.o
+  CXX      libbtq_util_a-streams.o
+  CXX      support/libbtq_util_a-cleanse.o
+  CXX      libbtq_util_a-sync.o
+  CXX      libbtq_consensus_a-arith_uint256.o
+  CXX      consensus/libbtq_consensus_a-merkle.o
+  CXX      consensus/libbtq_consensus_a-tx_check.o
+  CXX      libbtq_consensus_a-hash.o
+  CXX      libbtq_consensus_a-pubkey.o
+  CXX      script/libbtq_consensus_a-btqconsensus.o
+  CXX      script/libbtq_consensus_a-interpreter.o
+  CXX      script/libbtq_consensus_a-script.o
+  CXX      script/libbtq_consensus_a-script_error.o
+  CXX      libbtq_consensus_a-uint256.o
+  CXX      util/libbtq_consensus_a-strencodings.o
+  CXX      crypto/libbtq_crypto_base_la-aes.lo
+  CXX      crypto/libbtq_crypto_base_la-chacha20.lo
+  CXX      crypto/libbtq_crypto_base_la-chacha20poly1305.lo
+  CC       crypto/libbtq_crypto_base_la-dilithium_wrapper.lo
+  CXX      crypto/libbtq_crypto_base_la-dilithium_pubkey.lo
+  CXX      crypto/libbtq_crypto_base_la-hkdf_sha256_32.lo
+  CXX      crypto/libbtq_crypto_base_la-hmac_sha256.lo
+  CXX      crypto/libbtq_crypto_base_la-hmac_sha512.lo
+  CXX      crypto/libbtq_crypto_base_la-poly1305.lo
+  CXX      crypto/libbtq_crypto_base_la-muhash.lo
+  CXX      crypto/libbtq_crypto_base_la-ripemd160.lo
+  CXX      crypto/libbtq_crypto_base_la-sha1.lo
+  CXX      crypto/libbtq_crypto_base_la-sha256.lo
+  CXX      crypto/libbtq_crypto_base_la-sha3.lo
+  CXX      crypto/libbtq_crypto_base_la-sha512.lo
+  CXX      crypto/libbtq_crypto_base_la-siphash.lo
+  CXX      crypto/libbtq_crypto_base_la-sha256_sse4.lo
+  CXX      crypto/libbtq_crypto_sse41_la-sha256_sse41.lo
+  CXX      crypto/libbtq_crypto_avx2_la-sha256_avx2.lo
+  CXX      crypto/libbtq_crypto_x86_shani_la-sha256_x86_shani.lo
+  CXX      crc32c/src/libcrc32c_sse42_la-crc32c_sse42.lo
+make[3]: Entering directory '$HOME/pq-thesis/btc-lab/btq-core/src/secp256k1'
+  CXX      btq_cli-btq-cli.o
+  CC       src/libsecp256k1_la-secp256k1.lo
+  CC       src/libsecp256k1_precomputed_la-precomputed_ecmult.lo
+  CC       src/libsecp256k1_precomputed_la-precomputed_ecmult_gen.lo
+  CXX      rpc/libbtq_cli_a-client.o
+  CXX      btq_tx-btq-tx.o
+  CXX      btq_wallet-btq-wallet.o
+  CXX      init/btq_wallet-btq-wallet.o
+  CXX      wallet/libbtq_wallet_tool_a-wallettool.o
+  CXX      btq_util-btq-util.o
+  CCLD     libsecp256k1_precomputed.la
+  GEN      test/data/script_tests.json.h
+  GEN      test/data/bip341_wallet_vectors.json.h
+  GEN      test/data/base58_encode_decode.json.h
+  CCLD     libsecp256k1.la
+  GEN      test/data/blockfilters.json.h
+  GEN      test/data/key_io_valid.json.h
+  GEN      test/data/key_io_invalid.json.h
+  GEN      test/data/sighash.json.h
+  GEN      test/data/mldsa44_acvp.json.h
+  GEN      test/data/tx_invalid.json.h
+  GEN      test/data/tx_valid.json.h
+  GEN      test/data/asmap.raw.h
+  CXX      wallet/test/libtest_util_a-util.o
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_1byte.o
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_2bytes.o
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_3bytes.o
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_4bytes.o
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_5bytes.o
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_6bytes.o
+make[3]: Leaving directory '$HOME/pq-thesis/btc-lab/btq-core/src/secp256k1'
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_7bytes.o
+  CXX      minisketch/src/fields/libminisketch_clmul_a-clmul_8bytes.o
+  CXX      support/libbtqconsensus_la-cleanse.lo
+  CXX      crypto/libbtqconsensus_la-aes.lo
+  CXX      crypto/libbtqconsensus_la-chacha20.lo
+  CXX      crypto/libbtqconsensus_la-chacha20poly1305.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-fips202.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-ntt.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-packing.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-poly.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-polyvec.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-randombytes.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-reduce.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-rounding.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-sign.lo
+  CC       crypto/dilithium/ref/libbtqconsensus_la-symmetric-shake.lo
+  CC       crypto/libbtqconsensus_la-dilithium_wrapper.lo
+  CXX      crypto/libbtqconsensus_la-dilithium_pubkey.lo
+  CXX      crypto/libbtqconsensus_la-hkdf_sha256_32.lo
+  CXX      crypto/libbtqconsensus_la-hmac_sha256.lo
+  CXX      crypto/libbtqconsensus_la-hmac_sha512.lo
+  CXX      crypto/libbtqconsensus_la-poly1305.lo
+  CXX      crypto/libbtqconsensus_la-muhash.lo
+  CXX      crypto/libbtqconsensus_la-ripemd160.lo
+  CXX      crypto/libbtqconsensus_la-sha1.lo
+  CXX      crypto/libbtqconsensus_la-sha256.lo
+  CXX      crypto/libbtqconsensus_la-sha3.lo
+  CXX      crypto/libbtqconsensus_la-sha512.lo
+  CXX      crypto/libbtqconsensus_la-siphash.lo
+  CXX      crypto/libbtqconsensus_la-sha256_sse4.lo
+  CXX      libbtqconsensus_la-arith_uint256.lo
+  CXX      consensus/libbtqconsensus_la-merkle.lo
+  CXX      consensus/libbtqconsensus_la-tx_check.lo
+  CXX      libbtqconsensus_la-hash.lo
+  CXX      primitives/libbtqconsensus_la-block.lo
+  CXX      primitives/libbtqconsensus_la-transaction.lo
+  CXX      libbtqconsensus_la-pubkey.lo
+  CXX      script/libbtqconsensus_la-btqconsensus.lo
+  CXX      script/libbtqconsensus_la-interpreter.lo
+  CXX      script/libbtqconsensus_la-script.lo
+  CXX      script/libbtqconsensus_la-script_error.lo
+  CXX      libbtqconsensus_la-uint256.lo
+  CXX      util/libbtqconsensus_la-strencodings.lo
+  CXX      init/btqd-btqd.o
+  CXX      consensus/libbtq_node_a-tx_verify.o
+  CXX      index/libbtq_node_a-base.o
+  CXX      index/libbtq_node_a-blockfilterindex.o
+  CXX      index/libbtq_node_a-coinstatsindex.o
+  CXX      index/libbtq_node_a-txindex.o
+  CXX      kernel/libbtq_node_a-chain.o
+  CXX      kernel/libbtq_node_a-checks.o
+  CXX      kernel/libbtq_node_a-coinstats.o
+  CXX      kernel/libbtq_node_a-context.o
+  CXX      kernel/libbtq_node_a-cs_main.o
+  CXX      kernel/libbtq_node_a-mempool_persist.o
+  CXX      kernel/libbtq_node_a-mempool_removal_reason.o
+  CXX      node/libbtq_node_a-blockmanager_args.o
+  CXX      node/libbtq_node_a-abort.o
+  CXX      node/libbtq_node_a-blockstorage.o
+  CXX      node/libbtq_node_a-caches.o
+  CXX      node/libbtq_node_a-chainstate.o
+  CXX      node/libbtq_node_a-chainstatemanager_args.o
+  CXX      node/libbtq_node_a-coin.o
+  CXX      node/libbtq_node_a-coins_view_args.o
+  CXX      node/libbtq_node_a-connection_types.o
+  CXX      node/libbtq_node_a-database_args.o
+  CXX      node/libbtq_node_a-context.o
+  CXX      node/libbtq_node_a-eviction.o
+  CXX      node/libbtq_node_a-interface_ui.o
+  CXX      node/libbtq_node_a-interfaces.o
+  CXX      node/libbtq_node_a-kernel_notifications.o
+  CXX      node/libbtq_node_a-mempool_args.o
+  CXX      node/libbtq_node_a-mempool_persist_args.o
+  CXX      node/libbtq_node_a-miner.o
+  CXX      node/libbtq_node_a-mini_miner.o
+  CXX      node/libbtq_node_a-minisketchwrapper.o
+  CXX      node/libbtq_node_a-peerman_args.o
+  CXX      node/libbtq_node_a-psbt.o
+  CXX      node/libbtq_node_a-transaction.o
+  CXX      node/libbtq_node_a-txreconciliation.o
+  CXX      node/libbtq_node_a-utxo_snapshot.o
+  CXX      node/libbtq_node_a-validation_cache_args.o
+  CXX      policy/libbtq_node_a-fees.o
+  CXX      policy/libbtq_node_a-fees_args.o
+  CXX      policy/libbtq_node_a-packages.o
+  CXX      policy/libbtq_node_a-rbf.o
+  CXX      policy/libbtq_node_a-settings.o
+  CXX      rpc/libbtq_node_a-blockchain.o
+  CXX      rpc/libbtq_node_a-fees.o
+  CXX      rpc/libbtq_node_a-mempool.o
+  CXX      rpc/libbtq_node_a-mining.o
+  CXX      rpc/libbtq_node_a-net.o
+  CXX      rpc/libbtq_node_a-node.o
+  CXX      rpc/libbtq_node_a-output_script.o
+  CXX      rpc/libbtq_node_a-rawtransaction.o
+  CXX      rpc/libbtq_node_a-server.o
+  CXX      rpc/libbtq_node_a-server_util.o
+  CXX      rpc/libbtq_node_a-signmessage.o
+  CXX      rpc/libbtq_node_a-txoutproof.o
+  CXX      script/libbtq_node_a-sigcache.o
+  CXX      wallet/libbtq_node_a-init.o
+  CXX      wallet/libbtq_wallet_a-coincontrol.o
+  CXX      wallet/libbtq_wallet_a-context.o
+  CXX      wallet/libbtq_wallet_a-crypter.o
+  CXX      wallet/libbtq_wallet_a-db.o
+  CXX      wallet/libbtq_wallet_a-dump.o
+  CXX      wallet/libbtq_wallet_a-external_signer_scriptpubkeyman.o
+  CXX      wallet/libbtq_wallet_a-feebumper.o
+  CXX      wallet/libbtq_wallet_a-fees.o
+  CXX      wallet/libbtq_wallet_a-interfaces.o
+  CXX      wallet/libbtq_wallet_a-load.o
+  CXX      wallet/libbtq_wallet_a-p2mr.o
+  CXX      wallet/libbtq_wallet_a-receive.o
+  CXX      wallet/rpc/libbtq_wallet_a-addresses.o
+  CXX      wallet/rpc/libbtq_wallet_a-backup.o
+  CXX      wallet/rpc/libbtq_wallet_a-coins.o
+  CXX      wallet/rpc/libbtq_wallet_a-dilithium.o
+  CXX      wallet/rpc/libbtq_wallet_a-encrypt.o
+  CXX      wallet/rpc/libbtq_wallet_a-p2mr.o
+  CXX      wallet/rpc/libbtq_wallet_a-spend.o
+  CXX      wallet/rpc/libbtq_wallet_a-signmessage.o
+  CXX      wallet/rpc/libbtq_wallet_a-transactions.o
+  CXX      wallet/rpc/libbtq_wallet_a-util.o
+  CXX      wallet/rpc/libbtq_wallet_a-wallet.o
+  CXX      common/libbtq_common_a-args.o
+  CXX      common/libbtq_common_a-bloom.o
+  CXX      common/libbtq_common_a-config.o
+  CXX      common/libbtq_common_a-init.o
+  CXX      common/libbtq_common_a-interfaces.o
+  CXX      common/libbtq_common_a-run_command.o
+  CXX      common/libbtq_common_a-settings.o
+  CXX      common/libbtq_common_a-system.o
+  CXX      crypto/libbtq_common_a-dilithium_key.o
+  CXX      support/libbtq_util_a-lockedpool.o
+  CXX      libbtq_util_a-clientversion.o
+  CXX      util/libbtq_util_a-asmap.o
+  CXX      util/libbtq_util_a-batchpriority.o
+  CXX      util/libbtq_util_a-bip32.o
+  CXX      util/libbtq_util_a-bytevectorhash.o
+  CXX      util/libbtq_util_a-chaintype.o
+  CXX      util/libbtq_util_a-check.o
+  CXX      util/libbtq_util_a-error.o
+  CXX      util/libbtq_util_a-exception.o
+  CXX      util/libbtq_util_a-fees.o
+  CXX      util/libbtq_util_a-fs.o
+  CXX      util/libbtq_util_a-fs_helpers.o
+  CXX      util/libbtq_util_a-getuniquepath.o
+  CXX      util/libbtq_util_a-hasher.o
+  CXX      util/libbtq_util_a-sock.o
+  CXX      util/libbtq_util_a-syserror.o
+  CXX      util/libbtq_util_a-message.o
+  CXX      util/libbtq_util_a-rbf.o
+  CXX      util/libbtq_util_a-readwritefile.o
+  CXX      util/libbtq_util_a-moneystr.o
+  CXX      util/libbtq_util_a-signalinterrupt.o
+  CXX      util/libbtq_util_a-thread.o
+  CXX      util/libbtq_util_a-threadinterrupt.o
+  CXX      util/libbtq_util_a-threadnames.o
+  CXX      util/libbtq_util_a-serfloat.o
+  CXX      util/libbtq_util_a-spanparsing.o
+  CXX      util/libbtq_util_a-strencodings.o
+  CXX      util/libbtq_util_a-string.o
+  CXX      util/libbtq_util_a-time.o
+  CXX      util/libbtq_util_a-tokenpipe.o
+  CXX      univalue/lib/libunivalue_la-univalue.lo
+  CXX      univalue/lib/libunivalue_la-univalue_get.lo
+  CXX      univalue/lib/libunivalue_la-univalue_read.lo
+  CXX      univalue/lib/libunivalue_la-univalue_write.lo
+  CXX      primitives/libbtq_consensus_a-block.o
+  CXX      primitives/libbtq_consensus_a-transaction.o
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-fips202.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-ntt.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-packing.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-poly.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-polyvec.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-randombytes.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-reduce.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-rounding.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-sign.lo
+  CC       crypto/dilithium/ref/libbtq_crypto_base_la-symmetric-shake.lo
+  CXXLD    crypto/libbtq_crypto_sse41.la
+  CXXLD    crypto/libbtq_crypto_avx2.la
+  CXXLD    crypto/libbtq_crypto_x86_shani.la
+  CXX      leveldb/db/libleveldb_la-builder.lo
+  CXX      leveldb/db/libleveldb_la-c.lo
+  CXX      leveldb/db/libleveldb_la-dbformat.lo
+  CXX      leveldb/db/libleveldb_la-db_impl.lo
+  CXX      leveldb/db/libleveldb_la-db_iter.lo
+  CXX      leveldb/db/libleveldb_la-dumpfile.lo
+  CXX      leveldb/db/libleveldb_la-filename.lo
+  CXX      leveldb/db/libleveldb_la-log_reader.lo
+  CXX      leveldb/db/libleveldb_la-log_writer.lo
+  CXX      leveldb/db/libleveldb_la-memtable.lo
+  CXX      leveldb/db/libleveldb_la-repair.lo
+  CXX      leveldb/db/libleveldb_la-table_cache.lo
+  CXX      leveldb/db/libleveldb_la-version_edit.lo
+  CXX      leveldb/db/libleveldb_la-version_set.lo
+  CXX      leveldb/db/libleveldb_la-write_batch.lo
+  CXX      leveldb/table/libleveldb_la-block_builder.lo
+  CXX      leveldb/table/libleveldb_la-block.lo
+  CXX      leveldb/table/libleveldb_la-filter_block.lo
+  CXX      leveldb/table/libleveldb_la-format.lo
+  CXX      leveldb/table/libleveldb_la-iterator.lo
+  CXX      leveldb/table/libleveldb_la-merger.lo
+  CXX      leveldb/table/libleveldb_la-table_builder.lo
+  CXX      leveldb/table/libleveldb_la-table.lo
+  CXX      leveldb/table/libleveldb_la-two_level_iterator.lo
+  CXX      leveldb/util/libleveldb_la-arena.lo
+  CXX      leveldb/util/libleveldb_la-bloom.lo
+  CXX      leveldb/util/libleveldb_la-cache.lo
+  CXX      leveldb/util/libleveldb_la-coding.lo
+  CXX      leveldb/util/libleveldb_la-crc32c.lo
+  CXX      leveldb/util/libleveldb_la-comparator.lo
+  CXX      leveldb/util/libleveldb_la-env.lo
+  CXX      leveldb/util/libleveldb_la-filter_policy.lo
+  CXX      leveldb/util/libleveldb_la-hash.lo
+  CXX      leveldb/util/libleveldb_la-histogram.lo
+  CXX      leveldb/util/libleveldb_la-logging.lo
+  CXX      leveldb/util/libleveldb_la-options.lo
+  CXX      leveldb/util/libleveldb_la-status.lo
+  CXX      leveldb/util/libleveldb_la-env_posix.lo
+  CXX      crc32c/src/libcrc32c_la-crc32c.lo
+  CXX      crc32c/src/libcrc32c_la-crc32c_portable.lo
+  CXXLD    crc32c/libcrc32c_sse42.la
+  CXX      leveldb/helpers/memenv/libmemenv_la-memenv.lo
+  CXX      compat/libbtq_cli_a-stdin.o
+  AR       libbtq_wallet_tool.a
+  CXX      test/test_btq-main.o
+  CXX      wallet/test/test_test_btq-wallet_test_fixture.o
+  CXX      wallet/test/test_test_btq-init_test_fixture.o
+  CXX      test/test_btq-addrman_tests.o
+  CXX      test/test_btq-allocator_tests.o
+  CXX      test/test_btq-amount_tests.o
+  CXX      test/test_btq-argsman_tests.o
+  CXX      test/test_btq-arith_uint256_tests.o
+  CXX      test/test_btq-banman_tests.o
+  CXX      test/test_btq-base32_tests.o
+  CXX      test/test_btq-base58_tests.o
+  CXX      test/test_btq-base64_tests.o
+  CXX      test/test_btq-bech32_tests.o
+  CXX      test/test_btq-bip32_tests.o
+  CXX      test/test_btq-bip324_tests.o
+  CXX      test/test_btq-blockchain_tests.o
+  CXX      test/test_btq-blockencodings_tests.o
+  CXX      test/test_btq-blockfilter_index_tests.o
+  CXX      test/test_btq-blockmanager_tests.o
+  CXX      test/test_btq-blockfilter_tests.o
+  CXX      test/test_btq-bloom_tests.o
+  CXX      test/test_btq-bswap_tests.o
+  CXX      test/test_btq-checkqueue_tests.o
+  CXX      test/test_btq-coins_tests.o
+  CXX      test/test_btq-coinstatsindex_tests.o
+  CXX      test/test_btq-compilerbug_tests.o
+  CXX      test/test_btq-compress_tests.o
+  CXX      test/test_btq-crypto_tests.o
+  CXX      test/test_btq-dilithium_kat_tests.o
+  CXX      test/test_btq-dilithium_key_tests.o
+  CXX      test/test_btq-dilithium_message_tests.o
+  CXX      test/test_btq-dilithium_address_script_tests.o
+  CXX      test/test_btq-address_all_chains_tests.o
+  CXX      test/test_btq-dilithium_descriptor_tests.o
+  CXX      test/test_btq-dilithium_basic_tests.o
+  CXX      test/test_btq-dilithium_p2mr_only_tests.o
+  CXX      test/test_btq-dilithium_mixed_mode_tests.o
+  CXX      test/test_btq-psbt_dilithium_tests.o
+  CXX      test/test_btq-dilithium_network_policy_tests.o
+  CXX      test/test_btq-cuckoocache_tests.o
+  CXX      test/test_btq-dbwrapper_tests.o
+  CXX      test/test_btq-denialofservice_tests.o
+  CXX      test/test_btq-descriptor_tests.o
+  CXX      test/test_btq-flatfile_tests.o
+  CXX      test/test_btq-fs_tests.o
+  CXX      test/test_btq-getarg_tests.o
+  CXX      test/test_btq-hash_tests.o
+  CXX      test/test_btq-headers_sync_chainwork_tests.o
+  CXX      test/test_btq-httpserver_tests.o
+  CXX      test/test_btq-i2p_tests.o
+  CXX      test/test_btq-interfaces_tests.o
+  CXX      test/test_btq-key_io_tests.o
+  CXX      test/test_btq-key_tests.o
+  CXX      test/test_btq-logging_tests.o
+  CXX      test/test_btq-mempool_args_tests.o
+  CXX      test/test_btq-mempool_tests.o
+  CXX      test/test_btq-merkle_tests.o
+  CXX      test/test_btq-merkleblock_tests.o
+  CXX      test/test_btq-miner_tests.o
+  CXX      test/test_btq-miniminer_tests.o
+  CXX      test/test_btq-miniscript_tests.o
+  CXX      test/test_btq-minisketch_tests.o
+  CXX      test/test_btq-multisig_tests.o
+  CXX      test/test_btq-net_peer_eviction_tests.o
+  CXX      test/test_btq-net_tests.o
+  CXX      test/test_btq-netbase_tests.o
+  CXX      test/test_btq-orphanage_tests.o
+  CXX      test/test_btq-pmt_tests.o
+  CXX      test/test_btq-policy_fee_tests.o
+  CXX      test/test_btq-policyestimator_tests.o
+  CXX      test/test_btq-pool_tests.o
+  CXX      test/test_btq-pow_tests.o
+  CXX      test/test_btq-prevector_tests.o
+  CXX      test/test_btq-raii_event_tests.o
+  CXX      test/test_btq-random_tests.o
+  CXX      test/test_btq-rbf_tests.o
+  CXX      test/test_btq-rest_tests.o
+  CXX      test/test_btq-result_tests.o
+  CXX      test/test_btq-reverselock_tests.o
+  CXX      test/test_btq-rpc_tests.o
+  CXX      test/test_btq-sanity_tests.o
+  CXX      test/test_btq-scheduler_tests.o
+  CXX      test/test_btq-script_p2sh_tests.o
+  CXX      test/test_btq-script_parse_tests.o
+  CXX      test/test_btq-script_segwit_tests.o
+  CXX      test/test_btq-script_standard_tests.o
+  CXX      test/test_btq-script_tests.o
+  CXX      test/test_btq-scriptnum_tests.o
+  CXX      test/test_btq-serfloat_tests.o
+  CXX      test/test_btq-serialize_tests.o
+  CXX      test/test_btq-settings_tests.o
+  CXX      test/test_btq-sighash_tests.o
+  CXX      test/test_btq-sigopcount_tests.o
+  CXX      test/test_btq-skiplist_tests.o
+  CXX      test/test_btq-sock_tests.o
+  CXX      test/test_btq-streams_tests.o
+  CXX      test/test_btq-sync_tests.o
+  CXX      test/test_btq-system_tests.o
+  CXX      test/test_btq-timedata_tests.o
+  CXX      test/test_btq-torcontrol_tests.o
+  CXX      test/test_btq-transaction_tests.o
+  CXX      test/test_btq-translation_tests.o
+  CXX      test/test_btq-txindex_tests.o
+  CXX      test/test_btq-txpackage_tests.o
+  CXX      test/test_btq-txreconciliation_tests.o
+  CXX      test/test_btq-txrequest_tests.o
+  CXX      test/test_btq-txvalidation_tests.o
+  CXX      test/test_btq-txvalidationcache_tests.o
+  CXX      test/test_btq-uint256_tests.o
+  CXX      test/test_btq-util_tests.o
+  CXX      test/test_btq-util_threadnames_tests.o
+  CXX      test/test_btq-validation_block_tests.o
+  CXX      test/test_btq-validation_chainstate_tests.o
+  CXX      test/test_btq-validation_chainstatemanager_tests.o
+  CXX      test/test_btq-validation_flush_tests.o
+  CXX      test/test_btq-validation_tests.o
+  CXX      test/test_btq-validationinterface_tests.o
+  CXX      test/test_btq-versionbits_tests.o
+  CXX      test/test_btq-xoroshiro128plusplus_tests.o
+  CXX      test/test_btq-chainparams_genesis_tests.o
+  CXX      test/test_btq-chainparams_seeds_tests.o
+  CXX      test/test_btq-pow_lwma_tests.o
+  CXX      test/test_btq-dilithium_rpc_tests.o
+  CXX      test/test_btq-dilithium_wallet_tests.o
+  CXX      wallet/test/test_test_btq-dilithium_change_tests.o
+  CXX      wallet/test/test_test_btq-feebumper_tests.o
+  CXX      wallet/test/test_test_btq-p2mr_tests.o
+  CXX      wallet/test/test_test_btq-psbt_wallet_tests.o
+  CXX      wallet/test/test_test_btq-spend_tests.o
+  CXX      wallet/test/test_test_btq-wallet_tests.o
+  CXX      wallet/test/test_test_btq-wallet_crypto_tests.o
+  CXX      wallet/test/test_test_btq-walletdb_tests.o
+  CXX      wallet/test/test_test_btq-wallet_transaction_tests.o
+  CXX      wallet/test/test_test_btq-coinselector_tests.o
+  CXX      wallet/test/test_test_btq-rpc_util_tests.o
+  CXX      wallet/test/test_test_btq-init_tests.o
+  CXX      wallet/test/test_test_btq-ismine_tests.o
+  CXX      wallet/test/test_test_btq-scriptpubkeyman_tests.o
+  CXX      wallet/test/test_test_btq-walletload_tests.o
+  CXX      wallet/test/test_test_btq-group_outputs_tests.o
+  CXX      test/util/libtest_util_a-blockfilter.o
+  CXX      test/util/libtest_util_a-coins.o
+  CXX      test/util/libtest_util_a-index.o
+  CXX      test/util/libtest_util_a-json.o
+  CXX      test/util/libtest_util_a-logging.o
+  CXX      test/util/libtest_util_a-mining.o
+  CXX      test/util/libtest_util_a-net.o
+  CXX      test/util/libtest_util_a-random.o
+  CXX      test/util/libtest_util_a-script.o
+  CXX      test/util/libtest_util_a-setup_common.o
+  CXX      test/util/libtest_util_a-str.o
+  CXX      test/util/libtest_util_a-transaction_utils.o
+  CXX      test/util/libtest_util_a-txmempool.o
+  CXX      test/util/libtest_util_a-validation.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_1byte.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_2bytes.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_3bytes.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_4bytes.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_5bytes.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_6bytes.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_7bytes.o
+  CXX      minisketch/src/fields/libminisketch_a-generic_8bytes.o
+  CXX      minisketch/src/libminisketch_a-minisketch.o
+  CXX      wallet/test/fuzz/test_fuzz_fuzz-coincontrol.o
+  AR       minisketch/libminisketch_clmul.a
+  CXX      wallet/test/fuzz/test_fuzz_fuzz-coinselection.o
+  CXX      wallet/test/fuzz/test_fuzz_fuzz-fees.o
+  CXX      wallet/test/fuzz/test_fuzz_fuzz-parse_iso8601.o
+  CXX      wallet/test/fuzz/test_fuzz_fuzz-notifications.o
+  CXX      test/fuzz/fuzz-addition_overflow.o
+  CXX      test/fuzz/fuzz-addrman.o
+  CXX      test/fuzz/fuzz-asmap.o
+  CXX      test/fuzz/fuzz-asmap_direct.o
+  CXX      test/fuzz/fuzz-autofile.o
+  CXX      test/fuzz/fuzz-banman.o
+  CXX      test/fuzz/fuzz-base_encode_decode.o
+  CXX      test/fuzz/fuzz-bech32.o
+  CXX      test/fuzz/fuzz-bip324.o
+  CXX      test/fuzz/fuzz-bitdeque.o
+  CXX      test/fuzz/fuzz-block.o
+  CXX      test/fuzz/fuzz-block_header.o
+  CXX      test/fuzz/fuzz-blockfilter.o
+  CXX      test/fuzz/fuzz-bloom_filter.o
+  CXX      test/fuzz/fuzz-buffered_file.o
+  CXX      test/fuzz/fuzz-chain.o
+  CXX      test/fuzz/fuzz-checkqueue.o
+  CXX      test/fuzz/fuzz-coins_view.o
+  CXX      test/fuzz/fuzz-coinscache_sim.o
+  CXX      test/fuzz/fuzz-connman.o
+  CXX      test/fuzz/fuzz-crypto.o
+  CXX      test/fuzz/fuzz-crypto_aes256.o
+  CXX      test/fuzz/fuzz-crypto_aes256cbc.o
+  CXX      test/fuzz/fuzz-crypto_chacha20.o
+  CXX      test/fuzz/fuzz-crypto_common.o
+  CXX      test/fuzz/fuzz-crypto_diff_fuzz_chacha20.o
+  CXX      test/fuzz/fuzz-crypto_hkdf_hmac_sha256_l32.o
+  CXX      test/fuzz/fuzz-crypto_poly1305.o
+  CXX      test/fuzz/fuzz-cuckoocache.o
+  CXX      test/fuzz/fuzz-decode_tx.o
+  CXX      test/fuzz/fuzz-descriptor_parse.o
+  CXX      test/fuzz/fuzz-dilithium.o
+  CXX      test/fuzz/fuzz-deserialize.o
+  CXX      test/fuzz/fuzz-eval_script.o
+  CXX      test/fuzz/fuzz-fee_rate.o
+  CXX      test/fuzz/fuzz-fees.o
+  CXX      test/fuzz/fuzz-flatfile.o
+  CXX      test/fuzz/fuzz-float.o
+  CXX      test/fuzz/fuzz-golomb_rice.o
+  CXX      test/fuzz/fuzz-headerssync.o
+  CXX      test/fuzz/fuzz-hex.o
+  CXX      test/fuzz/fuzz-http_request.o
+  CXX      test/fuzz/fuzz-integer.o
+  CXX      test/fuzz/fuzz-key.o
+  CXX      test/fuzz/fuzz-key_io.o
+  CXX      test/fuzz/fuzz-kitchen_sink.o
+  CXX      test/fuzz/fuzz-load_external_block_file.o
+  CXX      test/fuzz/fuzz-locale.o
+  CXX      test/fuzz/fuzz-merkleblock.o
+  CXX      test/fuzz/fuzz-message.o
+  CXX      test/fuzz/fuzz-miniscript.o
+  CXX      test/fuzz/fuzz-minisketch.o
+  CXX      test/fuzz/fuzz-mini_miner.o
+  CXX      test/fuzz/fuzz-muhash.o
+  CXX      test/fuzz/fuzz-multiplication_overflow.o
+  CXX      test/fuzz/fuzz-net.o
+  CXX      test/fuzz/fuzz-net_permissions.o
+  CXX      test/fuzz/fuzz-netaddress.o
+  CXX      test/fuzz/fuzz-netbase_dns_lookup.o
+  CXX      test/fuzz/fuzz-node_eviction.o
+  CXX      test/fuzz/fuzz-p2p_transport_serialization.o
+  CXX      test/fuzz/fuzz-package_eval.o
+  CXX      test/fuzz/fuzz-parse_hd_keypath.o
+  CXX      test/fuzz/fuzz-parse_numbers.o
+  CXX      test/fuzz/fuzz-parse_script.o
+  CXX      test/fuzz/fuzz-parse_univalue.o
+  CXX      test/fuzz/fuzz-partially_downloaded_block.o
+  CXX      test/fuzz/fuzz-policy_estimator.o
+  CXX      test/fuzz/fuzz-policy_estimator_io.o
+  CXX      test/fuzz/fuzz-poolresource.o
+  CXX      test/fuzz/fuzz-pow.o
+  CXX      test/fuzz/fuzz-prevector.o
+  CXX      test/fuzz/fuzz-process_message.o
+  CXX      test/fuzz/fuzz-primitives_transaction.o
+  CXX      test/fuzz/fuzz-process_messages.o
+  CXX      test/fuzz/fuzz-protocol.o
+  CXX      test/fuzz/fuzz-psbt.o
+  CXX      test/fuzz/fuzz-random.o
+  CXX      test/fuzz/fuzz-rbf.o
+  CXX      test/fuzz/fuzz-rolling_bloom_filter.o
+  CXX      test/fuzz/fuzz-rpc.o
+  CXX      test/fuzz/fuzz-script.o
+  CXX      test/fuzz/fuzz-script_assets_test_minimizer.o
+  CXX      test/fuzz/fuzz-script_btq_consensus.o
+  CXX      test/fuzz/fuzz-script_descriptor_cache.o
+  CXX      test/fuzz/fuzz-script_flags.o
+  CXX      test/fuzz/fuzz-script_format.o
+  CXX      test/fuzz/fuzz-script_interpreter.o
+  CXX      test/fuzz/fuzz-script_ops.o
+  CXX      test/fuzz/fuzz-script_sigcache.o
+  CXX      test/fuzz/fuzz-script_sign.o
+  CXX      test/fuzz/fuzz-scriptnum_ops.o
+  CXX      test/fuzz/fuzz-secp256k1_ec_seckey_import_export_der.o
+  CXX      test/fuzz/fuzz-secp256k1_ecdsa_signature_parse_der_lax.o
+  CXX      test/fuzz/fuzz-signature_checker.o
+  CXX      test/fuzz/fuzz-signet.o
+  CXX      test/fuzz/fuzz-socks5.o
+  CXX      test/fuzz/fuzz-span.o
+  CXX      test/fuzz/fuzz-spanparsing.o
+  CXX      test/fuzz/fuzz-string.o
+  CXX      test/fuzz/fuzz-strprintf.o
+  CXX      test/fuzz/fuzz-system.o
+  CXX      test/fuzz/fuzz-timedata.o
+  CXX      test/fuzz/fuzz-torcontrol.o
+  CXX      test/fuzz/fuzz-transaction.o
+  CXX      test/fuzz/fuzz-tx_in.o
+  CXX      test/fuzz/fuzz-tx_out.o
+  CXX      test/fuzz/fuzz-tx_pool.o
+  CXX      test/fuzz/fuzz-txorphan.o
+  CXX      test/fuzz/fuzz-txrequest.o
+  CXX      test/fuzz/fuzz-utxo_snapshot.o
+  CXX      test/fuzz/fuzz-utxo_total_supply.o
+  CXX      test/fuzz/fuzz-validation_load_mempool.o
+  CXX      test/fuzz/fuzz-versionbits.o
+  CXX      test/fuzz/libtest_fuzz_a-fuzz.o
+  CXX      test/fuzz/libtest_fuzz_a-util.o
+  CXX      test/fuzz/util/libtest_fuzz_a-mempool.o
+  CXX      test/fuzz/util/libtest_fuzz_a-net.o
+  CXX      univalue/test/object-object.o
+  CXX      univalue/test/unitester-unitester.o
+  CXXLD    libbtqconsensus.la
+  AR       libbtq_node.a
+  AR       libbtq_wallet.a
+  AR       libbtq_common.a
+  AR       libbtq_util.a
+  CXXLD    libunivalue.la
+  AR       libbtq_consensus.a
+  CXXLD    crypto/libbtq_crypto_base.la
+  CXXLD    leveldb/libleveldb.la
+  CXXLD    crc32c/libcrc32c.la
+  CXXLD    leveldb/libmemenv.la
+  AR       libbtq_cli.a
+  AR       libtest_util.a
+  AR       minisketch/libminisketch.a
+  CXXLD    univalue/test/object
+  CXXLD    univalue/test/unitester
+  CXXLD    btq-tx
+  CXXLD    btq-wallet
+  CXXLD    btq-cli
+  CXXLD    btq-util
+  CXXLD    btqd
+  CXXLD    test/test_btq
+  AR       libtest_fuzz.a
+  CXXLD    test/fuzz/fuzz
+make[2]: Leaving directory '$HOME/pq-thesis/btc-lab/btq-core/src'
+make[1]: Leaving directory '$HOME/pq-thesis/btc-lab/btq-core/src'
+Making all in doc/man
+make[1]: Entering directory '$HOME/pq-thesis/btc-lab/btq-core/doc/man'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '$HOME/pq-thesis/btc-lab/btq-core/doc/man'
+make[1]: Entering directory '$HOME/pq-thesis/btc-lab/btq-core'
+make[1]: Nothing to be done for 'all-am'.
+make[1]: Leaving directory '$HOME/pq-thesis/btc-lab/btq-core'
+--- BTQ-CORE MAKE EXIT CODE: 0 ---
+ls: cannot access 'src/bitcoind': No such file or directory
+ls: cannot access 'src/test/test_bitcoin': No such file or directory
+-rwxrwxr-x 1 user user 278565832 Oct 21 00:31 src/btqd
+-rwxrwxr-x 1 user user 532322480 Oct 21 00:31 src/test/test_btq
+bash: ./src/test/test_bitcoin: No such file or directory
+Running 23 test cases...
+
+[1;32;49m*** No errors detected
+[0;39;49m2026-10-20T21:31:32.009000Z TestFramework (INFO): PRNG seed is: 6759336140872820686
+2026-10-20T21:31:32.010000Z TestFramework (INFO): Initializing test directory /tmp/btq_func_test_jwn6j6ce
+
+[94m[1m
+ ____  _____ ___    ____  ____  __  __ ____
+| __ )|_   _/ _ \  |  _ \|___ \|  \/  |  _ \
+|  _ \  | || | | | | |_) | __) | |\/| | |_) |
+| |_) | | || |_| | |  __/ / __/| |  | |  _ <
+|____/  |_| \__\_\ |_|   |_____|_|  |_|_| \_\
+
+  Pay-to-Merkle-Root  |  BIP 360  |  SegWit v2
+[0m
+[1m  BIP-Level Integration Test Suite[0m
+[2m  Quantum-resistant script tree output type[0m
+
+
+[94m==============================================================================[0m
+[1m  TEST 1 — P2MR Output Format[0m
+[94m==============================================================================[0m
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1m1a. Verify P2MR scriptPubKey structure[0m
+    [2m│ WHY: P2MR outputs must be exactly 34 bytes: OP_2 (0x52) + PUSH32 (0x20) + 32-byte Merkle root.[0m
+    [2m│ HOW: Construct a P2MR with a single OP_TRUE leaf and inspect the raw scriptPubKey bytes.[0m
+    [2m│[0m [2mByte 0 (witness version):     [0m 0x52 (OP_2)
+    [2m│[0m [2mByte 1 (push length):         [0m 0x20 (32 bytes)
+    [2m│[0m [2mTotal size:                   [0m 34 bytes
+    [2m│[0m [2mMerkle root:                  [0m a85b2107f791b26a84e7586c28cec7cb...
+    [92m✔[0m [92mPASSED[0m  
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1m1b. P2MR and P2TR outputs are the same size[0m
+    [2m│ WHY: P2MR should not increase UTXO set size compared to P2TR.[0m
+    [2m│ HOW: Compare raw scriptPubKey sizes of P2MR and P2TR with identical leaf scripts.[0m
+    [2m│[0m [2mP2TR scriptPubKey size:       [0m 34 bytes
+    [2m│[0m [2mP2MR scriptPubKey size:       [0m 34 bytes
+    [92m✔[0m [92mPASSED[0m  Both are 34 bytes
+
+[94m==============================================================================[0m
+[1m  TEST 2 — Script Path Spend (mempool + mined)[0m
+[94m==============================================================================[0m
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1m2a. Spend OP_TRUE leaf and confirm in a block[0m
+    [2m│ WHY: Verifies P2MR script path spending works at both the mempool policy and consensus levels.[0m
+    [2m│ HOW: Create P2MR with OP_TRUE leaf, fund it, spend via script path, mine, check tx is in block.[0m
+    [2m│[0m [2mMempool accepted:             [0m yes
+    [2m│[0m [2mMined in block:               [0m yes
+    [2m│[0m [2mTxid:                         [0m c17bd249bf48ba08cb5c3e13...
+    [92m✔[0m [92mPASSED[0m  Spend confirmed at consensus level
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1m2b. Hash lock script: OP_EQUAL with secret preimage[0m
+    [2m│ WHY: Verifies non-trivial script execution works inside a P2MR output.[0m
+    [2m│ HOW: Create P2MR leaf [<secret> OP_EQUAL], spend by pushing the matching secret as witness.[0m
+    [2m│[0m [2mSecret:                       [0m quantum_safe_btq
+    [2m│[0m [2mMempool + mined:              [0m yes
+    [92m✔[0m [92mPASSED[0m  Hash lock spend confirmed
+
+[94m==============================================================================[0m
+[1m  TEST 3 — No Key Path (P2MR is script-path only)[0m
+[94m==============================================================================[0m
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1m3a. Empty witness (0 elements)[0m
+    [2m│ WHY: P2MR requires at least 2 witness elements (script + control block). Zero is invalid.[0m
+    [2m│ HOW: Submit a transaction spending a P2MR output with an empty witness stack.[0m
+    [2m│ EXPECT: Rejection with "witness" or "empty" error[0m
+    [2m│ GOT:    mempool-script-verify-flag-failed (Witness program was passed an empty[0m
+    [92m✔[0m [92mPASSED[0m  Empty witness correctly rejected
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1m3b. Single witness element (simulating a Taproot key-path spend)[0m
+    [2m│ WHY: In Taproot, a single witness element = key path spend. P2MR has no key path, so this must fail.[0m
+    [2m│ HOW: Submit a 64-byte fake signature as the only witness element.[0m
+    [2m│ EXPECT: Rejection with "mismatch" error[0m
+    [2m│ GOT:    mempool-script-verify-flag-failed (Witness program hash mismatch) (-26[0m
+    [92m✔[0m [92mPASSED[0m  Key-path-style spend correctly rejected
+
+[94m==============================================================================[0m
+[1m  TEST 4 — Dilithium Opcodes: P2MR (allow) vs P2TR (block)[0m
+[94m==============================================================================[0m
+    [2m│[0m This test verifies each of the 5 Dilithium opcodes is:
+    [2m│[0m   - BLOCKED in P2TR tapscript (quantum-vulnerable key path makes it pointless)
+    [2m│[0m   - ALLOWED in P2MR tapscript (no key path, so Dilithium provides real protection)
+    [2m│[0m 
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1mOP_CHECKSIGDILITHIUM (0xbb)[0m
+    [2m│ HOW: Place [OP_CHECKSIGDILITHIUM] in a P2TR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: Rejection mentioning "dilithium"[0m
+    [2m│ GOT:    P2TR rejected: mempool-script-verify-flag-failed (Dilithium opcodes ar[0m
+    [2m│ HOW: Place same [OP_CHECKSIGDILITHIUM] in a P2MR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: NOT rejected for "not available in tapscript" (may fail for other reasons like invalid sig)[0m
+    [2m│ GOT:    P2MR ran opcode, failed on sig/pubkey: mempool-script-verify-flag-failed (Non-canoni[0m
+    [92m✔[0m [92mPASSED[0m  OP_CHECKSIGDILITHIUM: P2TR=blocked, P2MR=allowed
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1mOP_CHECKSIGDILITHIUMVERIFY (0xbc)[0m
+    [2m│ HOW: Place [OP_CHECKSIGDILITHIUMVERIFY] in a P2TR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: Rejection mentioning "dilithium"[0m
+    [2m│ GOT:    P2TR rejected: mempool-script-verify-flag-failed (Dilithium opcodes ar[0m
+    [2m│ HOW: Place same [OP_CHECKSIGDILITHIUMVERIFY] in a P2MR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: NOT rejected for "not available in tapscript" (may fail for other reasons like invalid sig)[0m
+    [2m│ GOT:    P2MR ran opcode, failed on sig/pubkey: mempool-script-verify-flag-failed (Non-canoni[0m
+    [92m✔[0m [92mPASSED[0m  OP_CHECKSIGDILITHIUMVERIFY: P2TR=blocked, P2MR=allowed
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1mOP_CHECKMULTISIGDILITHIUM (0xbd)[0m
+    [2m│ HOW: Place [OP_CHECKMULTISIGDILITHIUM] in a P2TR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: Rejection mentioning "dilithium"[0m
+    [2m│ GOT:    P2TR rejected: mempool-script-verify-flag-failed (Dilithium opcodes ar[0m
+    [2m│ HOW: Place same [OP_CHECKMULTISIGDILITHIUM] in a P2MR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: NOT rejected for "not available in tapscript" (may fail for other reasons like invalid sig)[0m
+    [2m│ GOT:    P2MR ran opcode, failed on sig/pubkey: mempool-script-verify-flag-failed (Operation [0m
+    [92m✔[0m [92mPASSED[0m  OP_CHECKMULTISIGDILITHIUM: P2TR=blocked, P2MR=allowed
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1mOP_CHECKMULTISIGDILITHIUMVERIFY (0xbe)[0m
+    [2m│ HOW: Place [OP_CHECKMULTISIGDILITHIUMVERIFY] in a P2TR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: Rejection mentioning "dilithium"[0m
+    [2m│ GOT:    P2TR rejected: mempool-script-verify-flag-failed (Dilithium opcodes ar[0m
+    [2m│ HOW: Place same [OP_CHECKMULTISIGDILITHIUMVERIFY] in a P2MR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: NOT rejected for "not available in tapscript" (may fail for other reasons like invalid sig)[0m
+    [2m│ GOT:    P2MR ran opcode, failed on sig/pubkey: mempool-script-verify-flag-failed (Operation [0m
+    [92m✔[0m [92mPASSED[0m  OP_CHECKMULTISIGDILITHIUMVERIFY: P2TR=blocked, P2MR=allowed
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1mOP_DILITHIUM_PUBKEY (0xbf)[0m
+    [2m│ HOW: Place [OP_DILITHIUM_PUBKEY] in a P2TR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: Rejection mentioning "dilithium"[0m
+    [2m│ GOT:    P2TR rejected: mempool-script-verify-flag-failed (Dilithium opcodes ar[0m
+    [2m│ HOW: Place same [OP_DILITHIUM_PUBKEY] in a P2MR tapscript leaf and attempt to spend[0m
+    [2m│ EXPECT: NOT rejected for "not available in tapscript" (may fail for other reasons like invalid sig)[0m
+    [2m│ GOT:    P2MR ran opcode, failed on sig/pubkey: mempool-script-verify-flag-failed (Stack size[0m
+    [92m✔[0m [92mPASSED[0m  OP_DILITHIUM_PUBKEY: P2TR=blocked, P2MR=allowed
+
+[94m==============================================================================[0m
+[1m  TEST 5 — Error Message Verification[0m
+[94m==============================================================================[0m
+[94m------------------------------------------------------------------------------[0m
+  [93m▶[0m [1m5a. P2TR must return exact error message[0m
+    [2m│ WHY: The error message distinguishes "Dilithium blocked in tapscript" from other failures.[0m
+    [2m│ HOW: Attempt OP_CHECKSIGDILITHIUM in P2TR and check the exact error string.[0m
+    [2m│ EXPECT: Error contains: "Dilithium opcodes are not available in tapscript"[0m
+2026-10-20T21:31:33.691000Z TestFramework (ERROR): Assertion failed
+Traceback (most recent call last):
+  File "$HOME/pq-thesis/btc-lab/btq-core/test/functional/test_framework/test_framework.py", line 130, in main
+    self.run_test()
+  File "$HOME/pq-thesis/btc-lab/btq-core/test/functional/feature_p2mr.py", line 136, in run_test
+    self.test_05_dilithium_error_messages()
+  File "$HOME/pq-thesis/btc-lab/btq-core/test/functional/feature_p2mr.py", line 306, in test_05_dilithium_error_messages
+    assert expected_msg in r['error'], f'Expected "{expected_msg}" in: {r["error"][:80]}'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Expected "Dilithium opcodes are not available in tapscript" in: mempool-script-verify-flag-failed (Dilithium opcodes are only available in P2MR 
+2026-10-20T21:31:33.742000Z TestFramework (INFO): Stopping nodes
+2026-10-20T21:31:33.844000Z TestFramework (WARNING): Not cleaning up dir /tmp/btq_func_test_jwn6j6ce
+2026-10-20T21:31:33.844000Z TestFramework (ERROR): Test failed. Test logging available at /tmp/btq_func_test_jwn6j6ce/test_framework.log
+2026-10-20T21:31:33.844000Z TestFramework (ERROR): 
+2026-10-20T21:31:33.844000Z TestFramework (ERROR): Hint: Call $HOME/pq-thesis/btc-lab/btq-core/test/functional/combine_logs.py '/tmp/btq_func_test_jwn6j6ce' to consolidate all logs
+2026-10-20T21:31:33.844000Z TestFramework (ERROR): 
+2026-10-20T21:31:33.844000Z TestFramework (ERROR): If this failure happened unexpectedly or intermittently, please file a bug and provide a link or upload of the combined log.
+2026-10-20T21:31:33.845000Z TestFramework (ERROR): https://github.com/btq-ag/btq-core/issues
+2026-10-20T21:31:33.845000Z TestFramework (ERROR): 

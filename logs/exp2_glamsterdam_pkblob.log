@@ -1,0 +1,10 @@
+Artifact                                 |  Bytes |   Osaka | Osaka Dep.Gas | EIP-7954 | Glam State+Create Gas
+------------------------------------------------------------------------------------------------------------
+ML-DSA-44 pkBlob (64B tr + 0x00)         | 20,545 |    PASS |     4,141,000 |     PASS |            31,629,450
+ML-DSA-65 pkBlob (64B tr + 0x00)         | 36,929 |    FAIL |     7,417,800 |     PASS |            56,696,970
+ML-DSA-87 pkBlob (23-bit packed 64B tr)  | 47,168 |    FAIL |     9,465,600 |     PASS |            72,362,640
+ML-DSA-87 pkBlob (64B tr unpacked)       | 65,600 |    FAIL |    13,152,000 | FAIL(+64B) |           100,563,600
+ML-DSA-87 pkBlob (64B tr + 0x00)         | 65,601 |    FAIL |    13,152,200 | FAIL(+65B) |           100,565,130
+EIP-8355 ML-DSA-44 compressed (cached)   |  1,312 |    PASS |       294,400 |     PASS |             2,202,960
+EIP-8355 ML-DSA-65 compressed (cached)   |  1,952 |    PASS |       422,400 |     PASS |             3,182,160
+EIP-8355 ML-DSA-87 compressed (cached)   |  2,592 |    PASS |       550,400 |     PASS |             4,161,360

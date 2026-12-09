@@ -1,0 +1,129 @@
+=== THESIS LAB BATCH 6: EMPIRICAL FIXES (EXP 1B, EXP 2 PHASE B+ C-ANCHORS, EXP 4) (Sat Dec  5 10:19:44 PM UTC 2026) ===
+
+--- 0. CPU TELEMETRY & CORE 2 TOPOLOGY ---
+Model name:                              AMD Ryzen AI 7 350 w/ Radeon 860M
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU max MHz:                             5090.9102
+CPU min MHz:                             623.3770
+cpu2 scaling_governor: powersave
+cpu2 scaling_driver: amd-pstate-epp
+cpu2 scaling_cur_freq (kHz): 3531662
+cpu2 scaling_max_freq (kHz): 5090910
+cpufreq boost: 1
+cpu2 SMT thread_siblings_list: 2,10
+
+--- 1. EXP 1B FIX: OCT 2026 BTC SUPPLY DENOMINATOR (20,080,000 BTC) ---
+=== EXPERIMENT 1A: SHOR'S ALGORITHM RESOURCE & SENSITIVITY MODEL (secp256k1) ===
+Model                                  | Logical Q | Toffoli Gates | E2E Time (min) | Online Pre-Primed (min)
+------------------------------------------------------------------------------------------------------------
+Roetteler et al. (2017) [Baseline]     |     2,330 |      1.26e+11 |            N/A |                     N/A
+Schrottenloher (June 2026)             |     1,462 |      5.80e+07 |            N/A |                     N/A
+Google QAI (March 2026) - Low-Qubit    |     1,200 |      9.00e+07 |           23.0 |                    12.0
+Google QAI (March 2026) - Low-Gate     |     1,450 |      7.00e+07 |           18.0 |                     9.0
+IonQ (Sept 2026) - Walking Cat         |     1,457 |      3.90e+07 |        37008.0 |                 37008.0
+
+--- Surface-Code Physical Qubit Sensitivity ---
+p=1.0e-03, d=25 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 1,936,728 | E2E:  19.2m | Online:   9.6m | BTC Mempool Win Prob:  38.4%
+p=1.0e-03, d=25 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 2,327,353 | E2E:  14.9m | Online:   7.5m | BTC Mempool Win Prob:  47.5%
+p=1.0e-03, d=27 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 2,259,000 | E2E:  20.7m | Online:  10.3m | BTC Mempool Win Prob:  35.5%
+p=1.0e-03, d=27 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 2,714,625 | E2E:  16.1m | Online:   8.1m | BTC Mempool Win Prob:  44.7%
+p=5.0e-04, d=21 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits: 1,366,555 | E2E:  16.1m | Online:   8.1m | BTC Mempool Win Prob:  44.7%
+p=5.0e-04, d=21 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits: 1,642,180 | E2E:  12.5m | Online:   6.3m | BTC Mempool Win Prob:  53.5%
+p=1.0e-04, d=15 | Google Low-Qubit (1200 LQ, 90M Toff) -> Phys Qubits:   697,222 | E2E:  11.5m | Online:   5.8m | BTC Mempool Win Prob:  56.3%
+p=1.0e-04, d=15 | Google Low-Gate  (1450 LQ, 70M Toff) -> Phys Qubits:   837,847 | E2E:   8.9m | Online:   4.5m | BTC Mempool Win Prob:  63.9%
+
+--- Trapped-Ion qLDPC Sensitivity ---
+IonQ Baseline (p_2Q=1e-4, high-rate qLDPC, 40ms meas)     -> Phys Qubits: 19,397 | Runtime:  25.7 days | BTC Mempool Win Prob: 0.00e+00%
+Optimistic Ion Trap (p_2Q=5e-5, faster shuttling, 15ms)   -> Phys Qubits: 16,756 | Runtime:   9.6 days | BTC Mempool Win Prob: 0.00e+00%
+Conservative Ion Trap (p_2Q=3e-4, lower rate qLDPC, 80ms) -> Phys Qubits: 32,054 | Runtime:  51.4 days | BTC Mempool Win Prob: 0.00e+00%
+
+=== EXPERIMENT 1B: ON-CHAIN VALUE AT RISK (VaR) SEGMENTATION (OCTOBER 2026) ===
+Total Circulating BTC Supply Analysed (Oct 2026): 20,080,000 BTC
+Total Vector 1 (Immediately Exposed Public Keys): 6,265,000 BTC (31.20%)
+-------------------------------------------------------------------------------------------------------------------
+P2PK (Satoshi-era / early coinbase, raw pubkey in scriptPubKey)      |  1,720,000 BTC ( 8.57%) | Vector 1 (At-Rest Immediate)    
+P2TR (Taproot SegWit v1, 32B x-only tweaked pubkey in scriptPubKey)  |    220,000 BTC ( 1.10%) | Vector 1 (At-Rest Immediate)    
+Reused P2PKH / P2WPKH / P2SH (Pubkey revealed in prior spend input)  |  4,325,000 BTC (21.54%) | Vector 1 (At-Rest Immediate)    
+Residual Unexposed Supply (Single-Use P2PKH/P2WPKH/P2WSH/etc.)       | 13,815,000 BTC (68.80%) | Vector 2 (On-Spend Mempool Only)
+
+--- 2. EXP 4 FIX: BASE_NO_WITNESS_BYTES = 137 (P2TR = 154.0 vB / 616 WU) ---
+=== EXPERIMENT 4A: BITCOIN MAINNET BLOCK-WEIGHT & TPS RESCALING (4M WU LIMIT, 600s BLOCKS) ===
+Scheme / Output Type                             |  Wit B |    vSize |  BTC WU |  BTQ WU | Max Tx/Blk | Mainnet TPS
+----------------------------------------------------------------------------------------------------------------
+P2TR Key-Path Baseline (BIP-341)                 |     66 |  154.0vB |     616 |    2260 |       6493 |       10.82
+P2MR Pure Schnorr (Depth-1, SIGHASH_DEFAULT)     |    135 |  171.2vB |     685 |    2329 |       5839 |        9.73
+P2MR Pure Schnorr (Depth-1, Explicit Sighash)    |    136 |  171.5vB |     686 |    2330 |       5830 |        9.72
+P2MR SHRINCS Stateful Min (Depth-1, 548B sig)    |    650 |  300.0vB |    1200 |    2844 |       3333 |        5.55
+P2MR Pure ML-DSA-44 (Depth-1, 2421B sig)         |   3778 | 1082.0vB |    4328 |    5972 |        924 |        1.54
+P2MR Hybrid AND: ML-DSA-44 + Schnorr (Depth-1)   |   3878 | 1107.0vB |    4428 |    6072 |        903 |        1.50
+P2MR SHRINCS Stateful Max (Depth-1, 4619B sig)   |   4721 | 1317.8vB |    5271 |    6915 |        758 |        1.26
+P2MR Hybrid AND: ML-DSA-65 + Schnorr (Depth-1)   |   5407 | 1489.2vB |    5957 |    7601 |        671 |        1.12
+P2MR SHRINCS Stateless Fallback (Depth-1, 5777B) |   5879 | 1607.2vB |    6429 |    8073 |        622 |        1.04
+
+=== EXPERIMENT 4B: ETHEREUM L1 CALLDATA & L2 BLOB IMPACT (OSAKA VS. GLAMSTERDAM EIP-7976) ===
+Ethereum AA Signature & Key Payload                      | Total B | Std Calldata Gas | Osaka EIP-7623 Floor | Glamsterdam EIP-7976
+----------------------------------------------------------------------------------------------------------------------------------
+Classical ECDSA UserOp (65B sig)                         |     385 |        5,980 gas |           35,950 gas |           43,425 gas
+Hybrid AND: ECDSA + ML-DSA-44 (EIP-8051 20.5KB pkBlob)   |    2805 |       43,536 gas |          129,840 gas |          184,260 gas
+Hybrid AND: ECDSA + ML-DSA-44 (EIP-8355 + 1312B pk)      |    4117 |       63,892 gas |          180,730 gas |          260,595 gas
+Hybrid AND: ECDSA + ML-DSA-65 (EIP-8355 + 1952B pk)      |    5646 |       87,624 gas |          240,060 gas |          349,590 gas
+Hybrid AND: ECDSA + ML-DSA-87 (EIP-8355 + 2592B pk)      |    7604 |      118,016 gas |          316,040 gas |          463,560 gas
+
+--- 3. EXP 2 PHASE B+ C HARNESS: ML-DSA (VALID, LATE-REJECT c_tilde[0], C ExpandA+tr) ---
+/tmp/bench_dil_modes_v2.c:7:10: fatal error: params.h: No such file or directory
+    7 | #include "params.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+taskset: failed to execute /tmp/bench_dil_m2: No such file or directory
+/tmp/bench_dil_modes_v2.c:7:10: fatal error: params.h: No such file or directory
+    7 | #include "params.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+taskset: failed to execute /tmp/bench_dil_m3: No such file or directory
+/tmp/bench_dil_modes_v2.c:7:10: fatal error: params.h: No such file or directory
+    7 | #include "params.h"
+      |          ^~~~~~~~~~
+compilation terminated.
+taskset: failed to execute /tmp/bench_dil_m5: No such file or directory
+
+--- 4. CLIENT-GRADE C/ASM ANCHORS: libsecp256k1 (ECRECOVER) & OpenSSL P-256 (P256VERIFY) ---
+/tmp/bench_secp256k1.c:6:10: fatal error: secp256k1.h: No such file or directory
+    6 | #include <secp256k1.h>
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+taskset: failed to execute /tmp/bench_secp256k1: No such file or directory
+/tmp/bench_p256_openssl.c: In function ‘main’:
+/tmp/bench_p256_openssl.c:17:22: warning: implicit declaration of function ‘EVP_EC_gen’ [-Wimplicit-function-declaration]
+   17 |     EVP_PKEY *pkey = EVP_EC_gen("P-256");
+      |                      ^~~~~~~~~~
+/tmp/bench_p256_openssl.c:17:22: warning: initialization of ‘EVP_PKEY *’ {aka ‘struct evp_pkey_st *’} from ‘int’ makes pointer from integer without a cast [-Wint-conversion]
+/usr/bin/ld: /tmp/ccdgZxbd.o: in function `main':
+bench_p256_openssl.c:(.text.startup+0x53): undefined reference to `EVP_EC_gen'
+collect2: error: ld returned 1 exit status
+OpenSSL dev headers (libssl-dev) not installed; skipped OpenSSL P-256.
+
+--- 5. RUST ANCHORS RE-RUN (verify_prehash FIXED, SAME SESSION) ---
+=== EXPERIMENT 2 (PHASE B & B+): RUST ANCHORS & GAS CALIBRATION (N=1000, CORE-PINNED) ===
+Operation / Precompile Anchor                        |     Mean ± 95% CI |     Median |       IQR |        p95 |        p99
+------------------------------------------------------------------------------------------------------------------------
+0x01 ECRECOVER (secp256k1 recovery, 3000 gas)        |  128.87 ± 0.16 us |  127.90 us |   2.39 us |  133.06 us |  137.50 us
+0x100 P256VERIFY (EIP-7951 secp256r1, 6900 gas)      |  168.63 ± 0.42 us |  166.81 us |   1.94 us |  175.81 us |  219.92 us
+ML-DSA-44 Key Expansion Only (16x SHAKE128 + tr)     |   24.06 ± 0.06 us |   24.07 us |   0.69 us |   25.36 us |   27.31 us
+ML-DSA-65 Key Expansion Only (30x SHAKE128 + tr)     |   44.68 ± 0.05 us |   44.55 us |   0.16 us |   46.27 us |   47.47 us
+ML-DSA-87 Key Expansion Only (56x SHAKE128 + tr)     |   81.61 ± 0.18 us |   81.05 us |   0.49 us |   83.48 us |   87.58 us
+
+=== PHASE B+ GAS CALIBRATION TABLE (ANCHORED TO ECRECOVER = 3,000 GAS & EIP-7951 = 6,900 GAS) ===
+Precompile / Verification Path                 |  Median us | Ratio vs ECR |  Anchor: ECR 3k | Anchor: P256 6.9k |   EIP Proposed
+------------------------------------------------------------------------------------------------------------------------------
+ECRECOVER (0x01, secp256k1)                    |  127.90 us |        1.00x |        3000 gas |          5291 gas |       3000 gas
+P256VERIFY (0x100, EIP-7951)                   |  166.81 us |        1.30x |        3912 gas |          6900 gas |       6900 gas
+EIP-8051 ML-DSA-44 (0x12 Pre-Expanded 20.5KB)  |   28.34 us |        0.22x |         665 gas |          1172 gas |       4500 gas
+EIP-8355 ML-DSA-44 (0x12 Compressed Valid)     |   52.41 us |        0.41x |        1229 gas |          2168 gas |       6500 gas
+EIP-8355 ML-DSA-44 (0x12 Corrupted Reject)     |   49.12 us |        0.38x |        1152 gas |          2032 gas |       6500 gas
+EIP-8355 ML-DSA-65 (0x13 Compressed Valid)     |   90.57 us |        0.71x |        2124 gas |          3747 gas |       9000 gas
+EIP-8355 ML-DSA-65 (0x13 Corrupted Reject)     |   95.62 us |        0.75x |        2243 gas |          3955 gas |       9000 gas
+EIP-8355 ML-DSA-87 (0x14 Compressed Valid)     |  143.63 us |        1.12x |        3369 gas |          5941 gas |      13500 gas
+EIP-8355 ML-DSA-87 (0x14 Corrupted Reject)     |  142.75 us |        1.12x |        3348 gas |          5905 gas |      13500 gas
+
+Hybrid Domain-Separated Digest m': 0xe368949355e4e54eba46e6242772911e2c085d27ae8b6aeedef9ae7fbf8bc1d8

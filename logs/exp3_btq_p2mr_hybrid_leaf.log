@@ -1,0 +1,18 @@
+test/functional/feature_p2mr_hybrid_leaf.py
+2026-10-21T12:59:57.031000Z TestFramework (INFO): PRNG seed is: 2815816954257545938
+2026-10-21T12:59:57.032000Z TestFramework (INFO): Initializing test directory /tmp/btq_func_test_2r0kp49y
+2026-10-21T12:59:57.407000Z TestFramework (INFO): [PASS] Control 1A - Pure Schnorr (64B SIGHASH_DEFAULT) Depth-1 P2MR | Witness: 135 B | txid: 0c1eb247fa00f162dc390c3e0efa2565b03301a06ceaec9d67f75edbb12effac
+2026-10-21T12:59:57.416000Z TestFramework (INFO): [PASS] Control 1B - Pure Schnorr (65B SIGHASH_ALL) Depth-1 P2MR | Witness: 136 B | txid: 2db19df83ba751b4da058e80bc8d3dbe43572812bf571a236faa93122ee7d3a7
+2026-10-21T12:59:57.422000Z TestFramework (INFO): [PASS] Control 2  - Pure Dilithium2 (ML-DSA-44) Depth-1 P2MR | Witness: 3778 B | txid: c36a6b70d515894c895a71710b3a53db564d65b1a3ba7969fba79209fa711e00
+2026-10-21T12:59:57.440000Z TestFramework (INFO): [PASS] Neg 1 (Missing classical sig) rejected -> mempool-script-verify-flag-failed (Script evaluated without error but finis
+2026-10-21T12:59:57.441000Z TestFramework (INFO): [PASS] Neg 2 (Missing PQ sig) rejected -> mempool-script-verify-flag-failed (Script failed an OP_CHECKSIGVERIFY opera
+2026-10-21T12:59:57.442000Z TestFramework (INFO): [PASS] Neg 3 (Wrong classical key) rejected -> mempool-script-verify-flag-failed (Invalid Schnorr signature) (-26)
+2026-10-21T12:59:57.442000Z TestFramework (INFO): [PASS] Neg 4 (Wrong PQ key) rejected -> mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(
+2026-10-21T12:59:57.443000Z TestFramework (INFO): [PASS] Neg 5 (Mutated sighash digest) rejected -> mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(
+2026-10-21T12:59:57.443000Z TestFramework (INFO): [PASS] Neg 6 (Swapped witness stack order) rejected -> mempool-script-verify-flag-failed (Non-canonical DER signature) (-26)
+2026-10-21T12:59:57.444000Z TestFramework (INFO): [PASS] Neg 7 (Sibling-leaf tapleaf sighash replay) rejected -> mempool-script-verify-flag-failed (Signature must be zero for failed CHECK(
+2026-10-21T12:59:57.446000Z TestFramework (INFO): [PASS] Hybrid AND (Dilithium2 + Schnorr) Depth-1 P2MR | Witness: 3878 B | txid: b725bd84e0195d14a6c3526f2d318a4bba2e333cf2a6b5ba0207d34220b4577e
+2026-10-21T12:59:57.457000Z TestFramework (INFO): [PASS] Depth-0 Runtime Probe (1B control block): empty-stack anyone-can-spend=False; full hybrid script execution=True | Witness: 3846 B | txid: 44b672326b2ec5b5961988a6ee72899feef4980e9217f6611e165e66007a4e55
+2026-10-21T12:59:57.508000Z TestFramework (INFO): Stopping nodes
+2026-10-21T12:59:57.610000Z TestFramework (INFO): Cleaning up /tmp/btq_func_test_2r0kp49y on exit
+2026-10-21T12:59:57.610000Z TestFramework (INFO): Tests successful

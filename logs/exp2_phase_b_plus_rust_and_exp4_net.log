@@ -1,0 +1,90 @@
+=== THESIS LAB BATCH 3.3 & EXP 4 REPORT (Tue Oct 20 02:45:59 PM UTC 2026) ===
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.9
+   Compiling crypto-common v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling crypto-bigint v0.5.5
+   Compiling sec1 v0.7.3
+   Compiling digest v0.10.7
+   Compiling hmac v0.12.1
+   Compiling signature v2.2.0
+   Compiling sha2 v0.10.9
+   Compiling sha3 v0.10.9
+   Compiling rfc6979 v0.4.0
+   Compiling elliptic-curve v0.13.8
+   Compiling ecdsa v0.16.9
+   Compiling primeorder v0.13.6
+   Compiling p256 v0.13.2
+   Compiling k256 v0.13.4
+   Compiling pqc-precompile-bench v0.1.0 ($HOME/pq-thesis/eth-lab/pqc-precompile-bench)
+warning: fields `mean`, `ci95`, `iqr`, `p95`, and `p99` are never read
+  --> src/main.rs:16:5
+   |
+15 | struct Stats {
+   |        ----- fields in this struct
+16 |     mean: f64,
+   |     ^^^^
+17 |     ci95: f64,
+   |     ^^^^
+18 |     median: f64,
+19 |     iqr: f64,
+   |     ^^^
+20 |     p95: f64,
+   |     ^^^
+21 |     p99: f64,
+   |     ^^^
+   |
+   = note: `Stats` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `pqc-precompile-bench` (bin "pqc-precompile-bench") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 3.78s
+=== EXPERIMENT 2 (PHASE B & B+): RUST ANCHORS & GAS CALIBRATION (N=1000, CORE-PINNED) ===
+Operation / Precompile Anchor                        |     Mean ± 95% CI |     Median |       IQR |        p95 |        p99
+------------------------------------------------------------------------------------------------------------------------
+0x01 ECRECOVER (secp256k1 recovery, 3000 gas)        |  168.10 ± 1.24 us |  160.78 us |  16.94 us |  219.91 us |  243.95 us
+0x100 P256VERIFY (EIP-7951 secp256r1, 6900 gas)      |  212.77 ± 1.14 us |  207.67 us |  12.79 us |  256.60 us |  297.33 us
+ML-DSA-44 Key Expansion Only (16x SHAKE128 + tr)     |   29.32 ± 0.21 us |   28.15 us |   0.23 us |   36.01 us |   45.63 us
+ML-DSA-65 Key Expansion Only (30x SHAKE128 + tr)     |   69.66 ± 0.77 us |   64.71 us |  14.14 us |   93.61 us |  105.83 us
+ML-DSA-87 Key Expansion Only (56x SHAKE128 + tr)     |   91.55 ± 0.82 us |   89.26 us |  13.97 us |  120.16 us |  141.71 us
+
+=== PHASE B+ GAS CALIBRATION TABLE (ANCHORED TO ECRECOVER = 3,000 GAS & EIP-7951 = 6,900 GAS) ===
+Precompile / Verification Path                 |  Median us | Ratio vs ECR |  Anchor: ECR 3k | Anchor: P256 6.9k |   EIP Proposed
+------------------------------------------------------------------------------------------------------------------------------
+ECRECOVER (0x01, secp256k1)                    |  160.78 us |        1.00x |        3000 gas |          5342 gas |       3000 gas
+P256VERIFY (0x100, EIP-7951)                   |  207.67 us |        1.29x |        3875 gas |          6900 gas |       6900 gas
+EIP-8051 ML-DSA-44 (0x12 Pre-Expanded 20.5KB)  |   24.26 us |        0.15x |         453 gas |           806 gas |       4500 gas
+EIP-8355 ML-DSA-44 (0x12 Compressed Valid)     |   52.41 us |        0.33x |         978 gas |          1741 gas |       6500 gas
+EIP-8355 ML-DSA-44 (0x12 Corrupted Reject)     |   49.12 us |        0.31x |         917 gas |          1632 gas |       6500 gas
+EIP-8355 ML-DSA-65 (0x13 Compressed Valid)     |   90.57 us |        0.56x |        1690 gas |          3009 gas |       9000 gas
+EIP-8355 ML-DSA-65 (0x13 Corrupted Reject)     |   95.62 us |        0.59x |        1784 gas |          3177 gas |       9000 gas
+EIP-8355 ML-DSA-87 (0x14 Compressed Valid)     |  143.63 us |        0.89x |        2680 gas |          4772 gas |      13500 gas
+EIP-8355 ML-DSA-87 (0x14 Corrupted Reject)     |  142.75 us |        0.89x |        2664 gas |          4743 gas |      13500 gas
+
+Hybrid Domain-Separated Digest m': 0xe368949355e4e54eba46e6242772911e2c085d27ae8b6aeedef9ae7fbf8bc1d8
+
+--- BTQ-CORE PR #249 COMMIT 80c7c9c15 BRANCH CHECK ---
+  remotes/origin/fix/f2-2-hybrid-leaf
+  remotes/origin/fix/f2-23-thread-safety
+
+=== EXPERIMENT 4A: BITCOIN MAINNET BLOCK-WEIGHT & TPS RESCALING (4M WU LIMIT, 600s BLOCKS) ===
+Scheme / Output Type                             |  Wit B |    vSize |  BTC WU |  BTQ WU | Max Tx/Blk | Mainnet TPS
+----------------------------------------------------------------------------------------------------------------
+P2TR Key-Path Baseline (BIP-341)                 |     66 |  171.0vB |     684 |    2532 |       5847 |        9.74
+P2MR Pure Schnorr (Depth-1, SIGHASH_DEFAULT)     |    135 |  188.2vB |     753 |    2601 |       5312 |        8.85
+P2MR Pure Schnorr (Depth-1, Explicit Sighash)    |    136 |  188.5vB |     754 |    2602 |       5305 |        8.84
+P2MR SHRINCS Stateful Min (Depth-1, 548B sig)    |    650 |  317.0vB |    1268 |    3116 |       3154 |        5.26
+P2MR Pure ML-DSA-44 (Depth-1, 2421B sig)         |   3778 | 1099.0vB |    4396 |    6244 |        909 |        1.51
+P2MR Hybrid AND: ML-DSA-44 + Schnorr (Depth-1)   |   3878 | 1124.0vB |    4496 |    6344 |        889 |        1.48
+P2MR SHRINCS Stateful Max (Depth-1, 4619B sig)   |   4721 | 1334.8vB |    5339 |    7187 |        749 |        1.25
+P2MR Hybrid AND: ML-DSA-65 + Schnorr (Depth-1)   |   5407 | 1506.2vB |    6025 |    7873 |        663 |        1.10
+P2MR SHRINCS Stateless Fallback (Depth-1, 5777B) |   5879 | 1624.2vB |    6497 |    8345 |        615 |        1.02
+
+=== EXPERIMENT 4B: ETHEREUM L1 CALLDATA & L2 BLOB IMPACT (OSAKA VS. GLAMSTERDAM EIP-7976) ===
+Ethereum AA Signature & Key Payload                      | Total B | Std Calldata Gas | Osaka EIP-7623 Floor | Glamsterdam EIP-7976
+----------------------------------------------------------------------------------------------------------------------------------
+Classical ECDSA UserOp (65B sig)                         |     385 |        5,980 gas |           35,950 gas |           43,425 gas
+Hybrid AND: ECDSA + ML-DSA-44 (EIP-8051 20.5KB pkBlob)   |    2805 |       43,536 gas |          129,840 gas |          184,260 gas
+Hybrid AND: ECDSA + ML-DSA-44 (EIP-8355 + 1312B pk)      |    4117 |       63,892 gas |          180,730 gas |          260,595 gas
+Hybrid AND: ECDSA + ML-DSA-65 (EIP-8355 + 1952B pk)      |    5646 |       87,624 gas |          240,060 gas |          349,590 gas
+Hybrid AND: ECDSA + ML-DSA-87 (EIP-8355 + 2592B pk)      |    7604 |      118,016 gas |          316,040 gas |          463,560 gas

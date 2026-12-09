@@ -1,0 +1,830 @@
+=== THESIS LAB BATCH 1.1 REPORT (Sun Oct 18 09:03:42 PM UTC 2026) ===
+
+--- BIP-361 MASTER HEADER (V-10) ---
+<pre>
+  BIP: 361
+  Layer: Consensus (soft fork)
+  Title: Post Quantum Migration and Legacy Signature Sunset
+  Authors: Jameson Lopp <jameson@lopp.net>
+           Christian Papathanasiou <cp@gcx.io>
+           Ian Smith <ianquantum2027@gmail.com>
+           Joe Ross <joeross7878@gmail.com>
+           Steve Vaile <steve@qsecdef.com>
+           Pierre-Luc Dallaire-Demers <pierre-luc@pauli.group>
+  Status: Draft
+  Type: Informational
+  Assigned: 2026-02-11
+  License: BSD-3-Clause
+  Requires: TBD Post Quantum Signature BIP
+</pre>
+
+== Introduction ==
+
+=== Abstract ===
+
+This proposal follows the implementation of any post-quantum (PQ) output type and introduces a pre-announced sunset of legacy ECDSA/Schnorr signatures. It turns quantum security into a private incentive: fail to upgrade and you will encounter additional friction to access your funds, creating a certainty where none previously existed.
+
+'''Phase A''': Disallows sending of any funds to quantum-vulnerable addresses, hastening the adoption of PQ address types.
+
+'''Phase B''': Restricts ECDSA/Schnorr spends by encumbering them with a quantum-safe rescue protocol, preventing theft of funds in quantum-vulnerable UTXOs. This is triggered by a well-publicized flag-day five years after activation.
+
+=== Copyright ===
+
+This document is licensed under the 3-clause BSD license.
+
+=== Motivation ===
+
+We seek to secure the value of the UTXO set and minimize incentives for quantum attacks. This proposal is radically different from any in Bitcoin's history just as the threat posed by quantum computing is radically different from any other threat in Bitcoin's history.  Never before has Bitcoin faced an existential threat to its cryptographic primitives. A successful quantum attack on Bitcoin would result in significant economic disruption and damage across the entire ecosystem. Beyond its impact on price, the ability of miners to provide network security may be significantly impacted.
+
+
+--- BIP-361 DIFF MASTER VS LOPP/QUANTUM_MIGRATION (V-10) ---
+diff --git a/bip-0361.mediawiki b/bip-0361.mediawiki
+new file mode 100644
+index 0000000..2b7fcf8
+--- /dev/null
++++ b/bip-0361.mediawiki
+@@ -0,0 +1,182 @@
++<pre>
++  BIP: 361
++  Layer: Consensus (soft fork)
++  Title: Post Quantum Migration and Legacy Signature Sunset
++  Authors: Jameson Lopp <jameson@lopp.net>
++           Christian Papathanasiou <cp@gcx.io>
++           Ian Smith <ianquantum2027@gmail.com>
++           Joe Ross <joeross7878@gmail.com>
++           Steve Vaile <steve@qsecdef.com>
++           Pierre-Luc Dallaire-Demers <pierre-luc@pauli.group>
++  Status: Draft
++  Type: Informational
++  Assigned: 2026-02-11
++  License: BSD-3-Clause
++  Requires: TBD Post Quantum Signature BIP
++</pre>
++
++== Introduction ==
++
++=== Abstract ===
++
++This proposal follows the implementation of any post-quantum (PQ) output type and introduces a pre-announced sunset of legacy ECDSA/Schnorr signatures. It turns quantum security into a private incentive: fail to upgrade and you will encounter additional friction to access your funds, creating a certainty where none previously existed.
++
++'''Phase A''': Disallows sending of any funds to quantum-vulnerable addresses, hastening the adoption of PQ address types.
++
++'''Phase B''': Renders ECDSA/Schnorr spends invalid, preventing all spending of funds in quantum-vulnerable UTXOs. This is triggered by a well-publicized flag-day five years after activation.
++
++'''Phase C''' (TBD): Pending further research, a separate BIP proposing a method to allow quantum safe recovery of legacy UTXOs, likely via zero knowledge proof of possession of a corresponding BIP-39 seed phrase.  
++
++=== Copyright ===
++
++This document is licensed under the 3-clause BSD license.
++
++=== Motivation ===
++
++We seek to secure the value of the UTXO set and minimize incentives for quantum attacks. This proposal is radically different from any in Bitcoin's history just as the threat posed by quantum computing is radically different from any other threat in Bitcoin's history.  Never before has Bitcoin faced an existential threat to its cryptographic primitives. A successful quantum attack on Bitcoin would result in significant economic disruption and damage across the entire ecosystem. Beyond its impact on price, the ability of miners to provide network security may be significantly impacted. 
++
++'''Accelerating quantum progress.'''
++
++NIST ratified three production-grade PQ signature schemes in 2024; academic road-maps now estimate a cryptographically-relevant quantum computer as early as 2027-2030, [https://www.mckinsey.com/~/media/mckinsey/business%20functions/mckinsey%20digital/our%20insights/the%20year%20of%20quantum%20from%20concept%20to%20reality%20in%202025/quantum-monitor-2025.pdf?shouldIndex=false per McKinsey].
++
++'''Quantum algorithms are rapidly improving'''
++
++The safety envelope is shrinking by dramatic increases in algorithms even if the pace of hardware improvements is slower. Algorithms are [https://security.googleblog.com/2025/05/tracking-cost-of-quantum-factori.html improving up to 20X], lowering the theoretical hardware requirements for breaking classical encryption.
++
++'''Bitcoin's exposed public keys.'''
++
++As of March 1, 2026, over 34% of all bitcoin have revealed a public key on-chain; those UTXOs could be stolen by an attacker with a sufficiently powerful quantum computer.  
++
++'''We may not know the attack is underway.'''
++
++Quantum attackers could compute the private key for known public keys then transfer all funds weeks or months later, in a covert bleed to not alert chain watchers. Q-Day may be only known much later if the attack withholds broadcasting transactions in order to postpone revealing their capabilities.
++
++'''Private keys become public.'''
++
++Assuming that quantum computers are able to maintain their current trajectories and overcome existing engineering obstacles, there is a near certain chance that all P2PK (and other outputs with exposed pubkeys) private keys will be found and used to steal the funds.
++
++'''Impossible to know motivations.'''
++
++Prior to a quantum attack, it is impossible to know the motivations of the attacker.  An economically motivated attacker will try to remain undetected for as long as possible, while a malicious attacker will attempt to destroy as much value as possible.  
++
++'''Upgrade inertia.'''
++
++Coordinating wallets, exchanges, miners and custodians historically takes years.
++
++The longer we postpone migration, the harder it becomes to coordinate wallets, exchanges, miners, and custodians. A clear, time-boxed pathway is the only credible defense.
++
++Coordinating distributed groups is more prone to delay, even if everyone has similar motivations. Historically, Bitcoin has been slow to adopt code changes, often taking multiple years to be approved.
++
++=== Benefits ===
++
++'''Resilience''': Bitcoin protocol remains secure for the foreseeable future without waiting for a last-minute emergency.
++
++'''Certainty''': Bitcoin users and stakeholders gain certainty that a plan is both in place and being implemented to effectively deal with the threat of quantum theft of bitcoin.  
++
++'''Clarity''': A single, publicized timeline aligns the entire ecosystem (wallets, exchanges, hardware vendors).
++
++'''Supply Discipline''': Abandoned keys that never migrate remain unspendable, reducing supply, as [https://bitcointalk.org/index.php?topic=198.msg1647#msg1647as Satoshi described]. 
++
++== Specification ==
++
++{| class="wikitable" 
++|- style="text-align:center;"
++! Phase
++! What Happens
++! Who Must Act
++! Time Horizon
++|-
++| A
++| Permitted sends are from legacy scripts to PQ scripts.
++| Everyone holding or accepting BTC.
++| 160,000 blocks (~3 years) after BIP-361 activation.
++|-
++| B
++| At a predetermined block height, nodes reject transactions that rely on ECDSA/Schnorr keys.
++| Everyone holding or accepting BTC.
++| 2 years after Phase A activation.
++|-
++| C
++| Users with frozen quantum vulnerable funds and a HD wallet seed phrase can construct a quantum safe proof to recover funds.
++| Users who failed to migrate funds before Phase B.
++| TBD pending research, demand, and consensus.
++|}
++
++=== Rationale ===
++
++Even if Bitcoin is not a primary initial target of a cryptographically relevant quantum computer, widespread knowledge that such a computer exists and is capable of breaking Bitcoin’s cryptography will damage faith in the network . 
++
++An attack on Bitcoin may not be economically motivated - an attacker may be politically or maliciously motivated and may attempt to destroy value and trust in Bitcoin rather than extract value.  There is no way to know in advance how, when, or why an attack may occur.  A defensive position must be taken well in advance of any attack.  
++
++Bitcoin's current signatures (ECDSA/Schnorr) will be a tantalizing target: any UTXO that has ever exposed its public key on-chain could be stolen by a cryptographically relevant quantum computer.
++
++'''Existing Proposals (as of March 2026) are Insufficient. ''' 
++
++To date, no quantum related proposal provides protection against:
++
++1. Short-range attacks.
++
++2. Long-range attacks due to address re-use.
++
++3. Long-range attacks against already exposed public keys in P2PK or P2TR outputs.
++
++Any proposal that allows for the quantum theft of "lost" bitcoin is creating a redistribution dilemma. There are 3 types of proposals:
++
++1. Allow anyone to steal vulnerable coins, benefitting those who reach quantum capability earliest.
++
++2. Allow throttled theft of coins, which leads to RBF battles and ultimately miners subsidizing their revenue from quantum recovered coins.
++
++3. Allow no one to steal vulnerable coins.
++
++'''Minimizes attack surface'''
++
++By disallowing new spends to quantum vulnerable script types, we minimize the attack surface with each new UTXO.  
++
++Upgrades to Bitcoin have historically taken many years; this will hasten and speed up the adoption of new quantum resistant script types. 
++
++With a clear deadline, industry stakeholders will more readily upgrade existing infrastructure to ensure continuity of services.  
++
++'''Minimizes loss of access to funds '''
++
++Submitting a zero knowledge proof of possession of a BIP-39 seed phrase corresponding to a public key hash or script hash would provide a trustless means for legacy outputs to be spent in a quantum resistant manner, even after the sunset.
++
++{| class="wikitable" 
++|- style="text-align:center;"
++! Stakeholder
++! Incentive to Upgrade
++|-
++| Miners
++| • Larger size PQ signatures along with incentive for users to migrate will create more demand for block space and thus higher fees collected by miners.<br /><br />• Post-Phase B, non-upgraded miners produce invalid blocks.<br /><br />• A quantum attack on Bitcoin will significantly devalue both their hardware and Bitcoin as a whole.
++|-
++| Institutional Holders
++| • Fiduciary duty: failing to act to prevent a quantum attack on Bitcoin would violate the fiduciary duty to shareholders.  <br /><br />• Demonstrating Bitcoin's ability to effectively mitigate emerging threats will prove Bitcoin to be an investment grade asset.
++|-
++| Exchanges & Custodians
++| • Concentrated risk: a quantum hack could bankrupt them overnight.<br /><br />• Early migration is cheap relative to potential losses, potential lawsuits over improper custody and reputational damage.
++|-
++| Individual Holders
++| • Peace of mind against theft and significant devaluation of holdings.<br /><br />• Sunset date creates a clear deadline and incentive to improve their security rather than an open-ended "some day" that invites procrastination.
++|-
++| Attackers
++| Economic incentive diminishes as sunset nears, stolen coins cannot be spent after Q-day.
++|}
++
++'''Key Insight''': As mentioned earlier, the proposal turns quantum security into a private incentive to upgrade.  
++
++This is not an offensive attack, rather, it is defensive: our thesis is that the Bitcoin ecosystem wishes to defend itself and its interests against those who would prefer to do nothing and allow a malicious actor to destroy both value and trust.  
++
++"Lost coins only make everyone else's coins worth slightly more. Think of it as a donation to everyone." - Satoshi Nakamoto
++
++If true, the corollary is:
++
++"Quantum recovered coins only make everyone else's coins worth less. Think of it as a theft from everyone."
++
++The timelines that we are proposing are meant to find the best balance between giving ample ability for account owners to migrate while maintaining the integrity of the overall ecosystem to avoid catastrophic attacks.  
++
++=== Backward Compatibility ===
++
++As a series of soft forks, older nodes will continue to operate without modification. Non-upgraded nodes, however, will consider all post-quantum witness programs as anyone-can-spend scripts. They are strongly encouraged to upgrade in order to fully validate the new programs.
++
++Non-upgraded wallets can receive and send bitcoin from non-upgraded and upgraded wallets until Phase A. After Phase A, they can no longer receive from any other wallets and can only send to upgraded wallets.  After Phase B, both senders and receivers will require upgraded wallets. Phase C, if activated in conjunction with Phase B, may be soft forkable, otherwise it would likely require a loosening of consensus rules (a hard fork) to allow vulnerable funds to be recovered.
++
++Phase C is also compatible with an "Hourglass" style BIP for spending P2PK encumbered funds, provided such a BIP has activated by the time Phase C activates. BIP-361 authors support Hourglass for P2PK because it's not possible to construct a proof of HD wallet ownership for UTXOs created before BIP-32 existed.
+\ No newline at end of file
+
+--- BTQ-CORE HYBRID LEAF / PR CHECK (V-15) ---
+fa92f1e44 Merge pull request #278 from btq-ag/fix/f1-18-p2mr-destination-comment
+5d18dd630 Merge pull request #285 from btq-ag/wallet/p2mr-lookup-by-script
+c44466a4c wallet: read only the spent coins' P2MR entries when signing
+e1936894c wallet: look up P2MR metadata for one coin by its destination
+e14bbd5d0 script: charge OP_CHECKSIGADD and keep it out of generic scripts
+da3ffda0b doc: list WitnessV2P2MR in the CTxDestination comment
+a0757ca0d policy: reject a P2MR witness whose control parity bit is not 1
+9f3eaff0c wallet: look up tracked P2MR metadata by destination
+e1f4a8e07 psbt: parse taproot output trees without tracking branches
+67f3dbeb3 psbt: verify cached schnorr halves, narrow the signmessage guard
+96e7267b5 wallet: return the classical change key when the output is swapped to P2MR
+e6afb9160 Annotate BuildP2MRLeafKeyProvider for thread-safety analysis
+e70f1089c psbt: parse P2MR output trees without tracking, merge fields singly
+80c7c9c15 p2mr: harden hybrid leaf parsing, let cosigners finish PSBTs
+eb7e2d8de wallet: size manual P2MR change like the automatic swap
+
+--- FIREBLOCKS E2E, PROFILE & CALIBRATION TESTS (V-8) ---
+No files changed, compilation skipped
+
+Ran 3 tests for test/PROFILE_E2E.t.sol:PROFILE_E2ETest
+[PASS] test_profile_00_verify() (gas: 1406981)
+Logs:
+  verify() external-call gas: 1231163
+
+[PASS] test_profile_10_stages() (gas: 2694904)
+Logs:
+  stage pk size check (lazy blob)    : 4784
+  stage unpackH (84B)                : 8147
+  stage unpackZ+norm (2304B)         : 77364
+  stage mu (batched SHAKE, 1 call)   : 48152
+  stage sampleInBall (1 perm)        : 64129
+  stage nttFw(c)  (1 transform)      : 44924
+  stage nttFw(z)  (4 transforms)     : 180745
+  stage matvec 4 rows (+pk row copy) : 223415
+  stage nttInv x4 (reduce folded in) : 214448
+  stage useHint+w1Encode             : 72048
+  stage finalHash (batched, 7 perms) : 294149
+  harness slice copies (see header)  : 1428
+  staged kernel sum                  : 1232305
+  external verify() on same fixture  : 1229368
+  residual NEGATIVE (stagedSum-verify): 2937
+
+[PASS] test_profile_20_ntt_layers() (gas: 426073)
+Logs:
+  nttFwV3 total (shipped, real z)    : 44931
+    fwd pass 1 : 11301
+    fwd pass 2 : 12977
+    fwd pass 3 : 20543
+  nttInvV3 total (shipped)           : 53591
+    inv pass 1 : 20860
+    inv pass 2 : 9948
+    inv pass 3 : 8894
+    inv pass 4 : 13832
+
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 688.51ms (28.99ms CPU time)
+
+Ran 8 tests for test/E2E.t.sol:E2ETest
+[PASS] test_e2e_10_seed_vector_accepts_and_gas() (gas: 12023203)
+Logs:
+  E2E gas, ZZZ_E2ERef.verify()     : 1746858
+  E2E gas, MLDSA44Verifier.verify(): 1228811
+
+[PASS] test_e2e_11_nist_kat_vector_accepts() (gas: 11982301)
+[PASS] test_e2e_12_vecgen_seed_vector_accepts() (gas: 11987750)
+[PASS] test_e2e_13_second_key_accepts() (gas: 12014749)
+[PASS] test_e2e_14_mu_batch_boundary_734B_message() (gas: 39570347)
+[PASS] test_e2e_20_negative_mutations() (gas: 19281681)
+[PASS] test_helper_hex_matches_pin() (gas: 46008)
+[PASS] test_prepare_program_builds_accepted_blob() (gas: 5861874)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.47s (3.68s CPU time)
+
+Ran 4 tests for test/KAT_MLDSA44.t.sol:KATMLDSA44Test
+[PASS] test_kat_shard0() (gas: 231864486)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+[PASS] test_kat_shard1() (gas: 231912062)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+[PASS] test_kat_shard2() (gas: 232675543)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+[PASS] test_kat_shard3() (gas: 233416452)
+Logs:
+  KAT shard, cases / distinct keys / must-accept: 25 25 25
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 5.30s (20.03s CPU time)
+
+Ran 11 tests for test/ACVP_MLDSA44.t.sol:ACVPMLDSA44Test
+[PASS] test_acvp_eip3541_pk_prefix() (gas: 48523698)
+Logs:
+  EIP-3541: raw 0xEF payload undeployable; 0x00-prefixed layout verifies N vectors: 1
+
+[PASS] test_acvp_shard0() (gas: 258884623)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 28 3 25
+
+[PASS] test_acvp_shard1() (gas: 260300750)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 28 4 24
+
+[PASS] test_acvp_shard2() (gas: 253375101)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 28 4 24
+
+[PASS] test_acvp_shard3() (gas: 278149602)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 27 2 25
+
+[PASS] test_acvp_shard4() (gas: 235032211)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 27 3 24
+
+[PASS] test_acvp_shard5() (gas: 296222696)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 27 2 25
+
+[PASS] test_acvp_tr1_shard0() (gas: 338492490)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 1 29
+
+[PASS] test_acvp_tr1_shard1() (gas: 337747124)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 3 27
+
+[PASS] test_acvp_tr1_shard2() (gas: 335667999)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 0 30
+
+[PASS] test_acvp_tr1_shard3() (gas: 326025953)
+Logs:
+  ACVP shard, cases / must-accept / must-reject: 30 1 29
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 5.47s (53.77s CPU time)
+
+Ran 11 tests for test/GasCalibration.t.sol:GasCalibrationTest
+[PASS] test_cal_01_alu_baseline() (gas: 191592)
+Logs:
+  empty_bracket: 2
+  loop64_add(loop tax visible): 3436
+  loop256_mulmod_2^192: 16422
+  loop256_mul: 14886
+  loop256_addmod: 16422
+  loop256_div: 14886
+  loop256_mod: 15654
+  loop256_byte: 14118
+  loop256_signextend: 14886
+  loop256_shl_shr_pair: 14374
+  loop256_exp2: 28970
+
+[PASS] test_cal_02_memory() (gas: 2090675)
+Logs:
+  copy16KB_mload_mstore_loop: 41035
+  copy16KB_mcopy: 1550
+  copy16KB_identity_precompile_warm: 1663
+  expand_to_1MB_single_mstore: 1995888
+  expand_1MB_plus_one_word: 136
+  free_mem_ptr_after: 34304
+
+[PASS] test_cal_03_transient_vs_memory() (gas: 155482)
+Logs:
+  tstore_x256: 38438
+  tload_x256: 39974
+  mstore_x256_at_32KB: 23658
+  mload_x256_at_32KB: 18220
+
+[PASS] test_cal_04_log_as_write_channel() (gas: 13942)
+Logs:
+  log0_768B: 6536
+  mcopy_768B_for_comparison: 83
+
+[PASS] test_cal_05_code_as_table() (gas: 3147082)
+Logs:
+  extcodecopy_8KB_COLD: 2294
+  extcodecopy_8KB_WARM: 3432
+  extcodecopy_256x32B_WARM: 44785
+  mload_256x32B_from_memory: 19858
+  push32_immediate_x256(in loop): 14386
+  extcodesize_WARM: 2614
+  extcodehash_WARM: 2611
+  codecopy_own_8KB: 982
+
+[PASS] test_cal_06_calldata(bytes) (runs: 256, μ: 81224, ~: 71953)
+Logs:
+  calldataload_x256: 18214
+  calldatacopy_8KB: 1693
+  calldataload_3B_stride_x256: 19760
+
+[PASS] test_cal_06_driver() (gas: 108535)
+Logs:
+  calldataload_x256: 18214
+  calldatacopy_8KB: 1693
+  calldataload_3B_stride_x256: 19760
+
+[PASS] test_cal_07_precompiles() (gas: 181238)
+Logs:
+  sha256_1024B: 580
+  ripemd160_1024B: 4561
+  keccak256_opcode_1024B_plus_sstore: 22332
+  keccak256_opcode_1024B: 239
+  ecrecover: 3112
+  blake2f_12rounds: 133
+  blake2f_24rounds: 136
+
+[PASS] test_cal_08_modexp() (gas: 25598)
+Logs:
+  modexp_32B_exp1_mod32B: 630
+  modexp_256Bbase_exp1_mod32B: 2166
+  modexp_inverse_mod_2^192-237: 3174
+  modexp_32/32/32_full: 4198
+
+[PASS] test_cal_09_curves() (gas: 307136)
+Logs:
+  bn254_g1add ok: 1
+  bn254_g1add: 285
+  bn254_g1mul ok: 1
+  bn254_g1mul: 6135
+  bn254_pairing_1pair_zeros ok: 1
+  bn254_pairing_1pair_zeros: 79135
+  bls12381_g1add ok: 1
+  bls12381_g1add: 510
+  bls12381_g1msm_k1 ok: 1
+  bls12381_g1msm_k1: 12135
+  bls12381_map_fp_to_g1 ok: 1
+  bls12381_map_fp_to_g1: 5635
+  bls12381_g2add ok: 1
+  bls12381_g2add: 735
+
+[PASS] test_cal_10_call_overhead() (gas: 102357)
+Logs:
+  staticcall_empty_COLD: 124
+  staticcall_empty_WARM: 2624
+  staticcall_800in_800out_WARM: 2623
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 5.47s (668.98ms CPU time)
+
+╭--------------------------------------------------+-----------------+---------+---------+---------+---------╮
+| src/MLDSA44Verifier.sol:MLDSA44Verifier Contract |                 |         |         |         |         |
++============================================================================================================+
+| Deployment Cost                                  | Deployment Size |         |         |         |         |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                          5175028 |           24284 |         |         |         |         |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                  |                 |         |         |         |         |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+| Function Name                                    | Min             | Avg     | Median  | Max     | # Calls |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+| verify                                           |            3287 | 2137852 | 2011127 | 3711465 |     403 |
+╰--------------------------------------------------+-----------------+---------+---------+---------+---------╯
+
+╭--------------------------------------------------+-----------------+----------+----------+----------+---------╮
+| test/ACVP_MLDSA44.t.sol:RawDataDeployer Contract |                 |          |          |          |         |
++===============================================================================================================+
+| Deployment Cost                                  | Deployment Size |          |          |          |         |
+|--------------------------------------------------+-----------------+----------+----------+----------+---------|
+|                                           198096 |             708 |          |          |          |         |
+|--------------------------------------------------+-----------------+----------+----------+----------+---------|
+|                                                  |                 |          |          |          |         |
+|--------------------------------------------------+-----------------+----------+----------+----------+---------|
+| Function Name                                    | Min             | Avg      | Median   | Max      | # Calls |
+|--------------------------------------------------+-----------------+----------+----------+----------+---------|
+| deployRaw                                        |         4439638 | 17129531 | 17129531 | 29819425 |       2 |
+╰--------------------------------------------------+-----------------+----------+----------+----------+---------╯
+
+╭-----------------------------------------+-----------------+---------+---------+---------+---------╮
+| test/ZZZ_E2ERef.sol:ZZZ_E2ERef Contract |                 |         |         |         |         |
++===================================================================================================+
+| Deployment Cost                         | Deployment Size |         |         |         |         |
+|-----------------------------------------+-----------------+---------+---------+---------+---------|
+|                                14292891 |           66093 |         |         |         |         |
+|-----------------------------------------+-----------------+---------+---------+---------+---------|
+|                                         |                 |         |         |         |         |
+|-----------------------------------------+-----------------+---------+---------+---------+---------|
+| Function Name                           | Min             | Avg     | Median  | Max     | # Calls |
+|-----------------------------------------+-----------------+---------+---------+---------+---------|
+| verify                                  |           14582 | 2766882 | 2662513 | 4511254 |     396 |
+╰-----------------------------------------+-----------------+---------+---------+---------+---------╯
+
+╭----------------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| test/vendor/ZKNOX_PythonSigner.sol:PythonSigner Contract |                 |       |        |       |         |
++===============================================================================================================+
+| Deployment Cost                                          | Deployment Size |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                  1380376 |            6012 |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                          |                 |       |        |       |         |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                            | Min             | Avg   | Median | Max   | # Calls |
+|----------------------------------------------------------+-----------------+-------+--------+-------+---------|
+| sign                                                     |           36600 | 36600 |  36600 | 36600 |       6 |
+╰----------------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+
+Ran 5 test suites in 5.49s (18.41s CPU time): 37 tests passed, 0 failed, 0 skipped (37 total tests)
+
+--- ZKNOX ETHDILITHIUM GAS REPORT (V-8) ---
+No files changed, compilation skipped
+
+Ran 1 test for test/keccak_prng.t.sol:KeccakPrngTest
+[PASS] test_keccak_prng_test_vectors() (gas: 39867)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.60ms (489.62µs CPU time)
+
+Ran 1 test for test/utils.t.sol:UtilsTest
+[PASS] testCompactExpand() (gas: 87214)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.61ms (931.70µs CPU time)
+
+Ran 3 tests for test/hint.t.sol:HintTest
+[PASS] testDecompose() (gas: 4213)
+[PASS] testReduceModPM() (gas: 3367)
+[PASS] testUseHint() (gas: 3887)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 6.20ms (1.86ms CPU time)
+
+Ran 2 tests for test/SampleInBall.t.sol:SampleInBallTest
+[PASS] testSampleInBallKeccakPrng() (gas: 166369)
+[PASS] testSampleInBallNIST() (gas: 694942)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 6.28ms (10.14ms CPU time)
+
+Ran 1 test for test/NTT_dilithium.t.sol:NTT_DilithiumTest
+[PASS] test_from_python() (gas: 700105)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 16.16ms (11.93ms CPU time)
+
+Ran 1 test for test/dilithium_core.t.sol:DilithiumCoreTest
+[PASS] testUnpackZ() (gas: 1446332)
+Logs:
+  Gas used: 672101
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 16.89ms (15.90ms CPU time)
+
+Ran 4 tests for test/benchmarks.t.sol:BenchmarksTest
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testMLDSA() (gas: 21635310)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+
+Traces:
+  [21635310] BenchmarksTest::testMLDSA()
+    ├─ [16781867] → new DeployPKContract@0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9
+    │   └─ ← [Return] 77641 bytes of code
+    ├─ [4752098] DeployPKContract::run()
+    │   ├─ [0] VM::startBroadcast()
+    │   │   └─ ← [Return]
+    │   ├─ [4485383] → new <unknown>@0x34A1D3fff3958843C43aD80F30b94c510645C316
+    │   │   └─ ← [Return] 22401 bytes of code
+    │   ├─ [0] console::log("Deployed PK at:", 0x34A1D3fff3958843C43aD80F30b94c510645C316) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [0] VM::stopBroadcast()
+    │   │   └─ ← [Return]
+    │   └─ ← [Return] 0x34A1D3fff3958843C43aD80F30b94c510645C316
+    ├─ [32011] PythonSigner::sign("pythonref", "0x1111222233334444111122223333444411112222333344441111222233334444", "NIST", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe")
+    │   ├─ [0] VM::ffi(["pythonref/myenv/bin/python", "pythonref/sig_sol.py", "0x1111222233334444111122223333444411112222333344441111222233334444", "NIST", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe"])
+    │   │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+
+Backtrace:
+  at VM.ffi
+  at PythonSigner.sign
+  at BenchmarksTest.testMLDSA
+
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testMLDSAETH() (gas: 21635103)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+
+Traces:
+  [21635103] BenchmarksTest::testMLDSAETH()
+    ├─ [16781651] → new DeployPKContract@0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9
+    │   └─ ← [Return] 77640 bytes of code
+    ├─ [4752098] DeployPKContract::run()
+    │   ├─ [0] VM::startBroadcast()
+    │   │   └─ ← [Return]
+    │   ├─ [4485383] → new <unknown>@0x34A1D3fff3958843C43aD80F30b94c510645C316
+    │   │   └─ ← [Return] 22401 bytes of code
+    │   ├─ [0] console::log("Deployed PK at:", 0x34A1D3fff3958843C43aD80F30b94c510645C316) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [0] VM::stopBroadcast()
+    │   │   └─ ← [Return]
+    │   └─ ← [Return] 0x34A1D3fff3958843C43aD80F30b94c510645C316
+    ├─ [31999] PythonSigner::sign("pythonref", "0x1111222233334444111122223333444411112222333344441111222233334444", "ETH", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe")
+    │   ├─ [0] VM::ffi(["pythonref/myenv/bin/python", "pythonref/sig_sol.py", "0x1111222233334444111122223333444411112222333344441111222233334444", "ETH", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe"])
+    │   │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+
+Backtrace:
+  at VM.ffi
+  at PythonSigner.sign
+  at BenchmarksTest.testMLDSAETH
+
+[PASS] testSampleInBallETH() (gas: 29369)
+Logs:
+  Gas used:  25975
+
+[PASS] testSampleInBallNIST() (gas: 547399)
+Logs:
+  Gas used:  543752
+
+Suite result: FAILED. 2 passed; 2 failed; 0 skipped; finished in 20.81ms (22.12ms CPU time)
+
+Ran 1 test for test/ethdilithiumKAT.t.sol:ETHDilithiumTest
+[PASS] testVerify() (gas: 9895656)
+Logs:
+  Gas used: 4833650
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 29.36ms (26.13ms CPU time)
+
+Ran 2 tests for test/ethdilithium.t.sol:ETHDilithiumTest
+[PASS] testVerify() (gas: 9891335)
+Logs:
+  Gas used: 4829575
+
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testVerifyShorter() (gas: 21635127)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+
+Traces:
+  [21635127] ETHDilithiumTest::testVerifyShorter()
+    ├─ [16781651] → new DeployPKContract@0xF62849F9A0B5Bf2913b396098F7c7019b51A820a
+    │   └─ ← [Return] 77640 bytes of code
+    ├─ [4752098] DeployPKContract::run()
+    │   ├─ [0] VM::startBroadcast()
+    │   │   └─ ← [Return]
+    │   ├─ [4485383] → new <unknown>@0x34A1D3fff3958843C43aD80F30b94c510645C316
+    │   │   └─ ← [Return] 22401 bytes of code
+    │   ├─ [0] console::log("Deployed PK at:", 0x34A1D3fff3958843C43aD80F30b94c510645C316) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [0] VM::stopBroadcast()
+    │   │   └─ ← [Return]
+    │   └─ ← [Return] 0x34A1D3fff3958843C43aD80F30b94c510645C316
+    ├─ [31999] PythonSigner::sign("pythonref", "0x1111222233334444111122223333444411112222333344441111222233334444", "ETH", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe")
+    │   ├─ [0] VM::ffi(["pythonref/myenv/bin/python", "pythonref/sig_sol.py", "0x1111222233334444111122223333444411112222333344441111222233334444", "ETH", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe"])
+    │   │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+
+Backtrace:
+  at VM.ffi
+  at PythonSigner.sign
+  at ETHDilithiumTest.testVerifyShorter
+
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 35.97ms (39.47ms CPU time)
+
+Ran 14 tests for test/shake4x.t.sol:ZKNOX_Shake4xTest
+[PASS] test_f1600_4x_independence_lane0() (gas: 252492)
+[PASS] test_f1600_4x_independence_lane1() (gas: 423438)
+[PASS] test_f1600_4x_independence_lane2() (gas: 423416)
+[PASS] test_f1600_4x_independence_lane3() (gas: 423459)
+[PASS] test_f1600_4x_vs_scalar() (gas: 492201)
+[PASS] test_f1600_4x_zero() (gas: 296256)
+[PASS] test_pack_unpack_roundtrip() (gas: 79126)
+[PASS] test_shake4xDigest_diff_lane0() (gas: 1129642)
+[PASS] test_shake4xDigest_diff_lane1() (gas: 1132724)
+[PASS] test_shake4xDigest_diff_lane2() (gas: 1132746)
+[PASS] test_shake4xDigest_diff_lane3() (gas: 1132767)
+[PASS] test_shake4xDigest_long_squeeze() (gas: 5123883)
+[PASS] test_shake4xDigest_same_input() (gas: 3514599)
+[PASS] test_shake4xDigest_short_input() (gas: 600729)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 37.37ms (111.74ms CPU time)
+
+Ran 6 tests for test/shake.t.sol:ZKNOX_ShakeTest
+[PASS] test_absorb() (gas: 222528)
+[PASS] test_shakeDigest136() (gas: 1079039)
+[PASS] test_shakeDigest72() (gas: 2237581)
+[PASS] test_shakeDigestVSpadsqueeze() (gas: 4381395)
+[PASS] test_shake_F1600Zero() (gas: 184667)
+[PASS] test_update() (gas: 225434)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 48.15ms (74.70ms CPU time)
+
+Ran 2 tests for test/dilithium.t.sol:DilithiumTest
+[PASS] testVerify() (gas: 13187813)
+Logs:
+  Gas used: 8126041
+
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testVerifyShorter() (gas: 21635355)
+Logs:
+  Deployed PK at: 0x34A1D3fff3958843C43aD80F30b94c510645C316
+
+Traces:
+  [21635355] DilithiumTest::testVerifyShorter()
+    ├─ [16781867] → new DeployPKContract@0xF62849F9A0B5Bf2913b396098F7c7019b51A820a
+    │   └─ ← [Return] 77641 bytes of code
+    ├─ [4752098] DeployPKContract::run()
+    │   ├─ [0] VM::startBroadcast()
+    │   │   └─ ← [Return]
+    │   ├─ [4485383] → new <unknown>@0x34A1D3fff3958843C43aD80F30b94c510645C316
+    │   │   └─ ← [Return] 22401 bytes of code
+    │   ├─ [0] console::log("Deployed PK at:", 0x34A1D3fff3958843C43aD80F30b94c510645C316) [staticcall]
+    │   │   └─ ← [Stop]
+    │   ├─ [0] VM::stopBroadcast()
+    │   │   └─ ← [Return]
+    │   └─ ← [Return] 0x34A1D3fff3958843C43aD80F30b94c510645C316
+    ├─ [32011] PythonSigner::sign("pythonref", "0x1111222233334444111122223333444411112222333344441111222233334444", "NIST", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe")
+    │   ├─ [0] VM::ffi(["pythonref/myenv/bin/python", "pythonref/sig_sol.py", "0x1111222233334444111122223333444411112222333344441111222233334444", "NIST", "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe"])
+    │   │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    │   └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+    └─ ← [Revert] vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)
+
+Backtrace:
+  at VM.ffi
+  at PythonSigner.sign
+  at DilithiumTest.testVerifyShorter
+
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 54.93ms (53.36ms CPU time)
+
+Ran 1 test for test/dilithiumKATS.t.sol:KATDilithiumTest
+[PASS] testVerify() (gas: 13190066)
+Logs:
+  Gas used: 8128360
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 56.08ms (52.27ms CPU time)
+
+╭-----------------------------------------------------------+-----------------+---------+---------+---------+---------╮
+| script/Deploy_MLDSAETH_PK.s.sol:DeployPKContract Contract |                 |         |         |         |         |
++=====================================================================================================================+
+| Deployment Cost                                           | Deployment Size |         |         |         |         |
+|-----------------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                  16781651 |           77687 |         |         |         |         |
+|-----------------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                           |                 |         |         |         |         |
+|-----------------------------------------------------------+-----------------+---------+---------+---------+---------|
+| Function Name                                             | Min             | Avg     | Median  | Max     | # Calls |
+|-----------------------------------------------------------+-----------------+---------+---------+---------+---------|
+| run                                                       |         4752098 | 4752098 | 4752098 | 4752098 |       2 |
+╰-----------------------------------------------------------+-----------------+---------+---------+---------+---------╯
+
+╭--------------------------------------------------------+-----------------+---------+---------+---------+---------╮
+| script/Deploy_MLDSA_PK.s.sol:DeployPKContract Contract |                 |         |         |         |         |
++==================================================================================================================+
+| Deployment Cost                                        | Deployment Size |         |         |         |         |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                               16781867 |           77688 |         |         |         |         |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                        |                 |         |         |         |         |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+| Function Name                                          | Min             | Avg     | Median  | Max     | # Calls |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+| run                                                    |         4752098 | 4752098 | 4752098 | 4752098 |       2 |
+╰--------------------------------------------------------+-----------------+---------+---------+---------+---------╯
+
+╭--------------------------------------------------+-----------------+-------+--------+-------+---------╮
+| src/ZKNOX_PythonSigner.sol:PythonSigner Contract |                 |       |        |       |         |
++=======================================================================================================+
+| Deployment Cost                                  | Deployment Size |       |        |       |         |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                0 |            6042 |       |        |       |         |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+|                                                  |                 |       |        |       |         |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| Function Name                                    | Min             | Avg   | Median | Max   | # Calls |
+|--------------------------------------------------+-----------------+-------+--------+-------+---------|
+| sign                                             |           31999 | 32005 |  32005 | 32011 |       4 |
+╰--------------------------------------------------+-----------------+-------+--------+-------+---------╯
+
+╭--------------------------------------------------+-----------------+---------+---------+---------+---------╮
+| src/ZKNOX_dilithium.sol:ZKNOX_dilithium Contract |                 |         |         |         |         |
++============================================================================================================+
+| Deployment Cost                                  | Deployment Size |         |         |         |         |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                0 |           14398 |         |         |         |         |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                  |                 |         |         |         |         |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+| Function Name                                    | Min             | Avg     | Median  | Max     | # Calls |
+|--------------------------------------------------+-----------------+---------+---------+---------+---------|
+| verify                                           |         8118632 | 8119777 | 8119777 | 8120922 |       2 |
+╰--------------------------------------------------+-----------------+---------+---------+---------+---------╯
+
+╭--------------------------------------------------------+-----------------+---------+---------+---------+---------╮
+| src/ZKNOX_ethdilithium.sol:ZKNOX_ethdilithium Contract |                 |         |         |         |         |
++==================================================================================================================+
+| Deployment Cost                                        | Deployment Size |         |         |         |         |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                      0 |           11180 |         |         |         |         |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+|                                                        |                 |         |         |         |         |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+| Function Name                                          | Min             | Avg     | Median  | Max     | # Calls |
+|--------------------------------------------------------+-----------------+---------+---------+---------+---------|
+| verify                                                 |         4822166 | 4824033 | 4824033 | 4825901 |       2 |
+╰--------------------------------------------------------+-----------------+---------+---------+---------+---------╯
+
+
+Ran 13 test suites in 66.79ms (331.42ms CPU time): 35 tests passed, 4 failed, 0 skipped (39 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/benchmarks.t.sol:BenchmarksTest
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testMLDSA() (gas: 21635310)
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testMLDSAETH() (gas: 21635103)
+
+Encountered 1 failing test in test/dilithium.t.sol:DilithiumTest
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "NIST" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testVerifyShorter() (gas: 21635355)
+
+Encountered 1 failing test in test/ethdilithium.t.sol:ETHDilithiumTest
+[FAIL: vm.ffi: failed to execute command cd "$HOME/pq-thesis/eth-lab/ETHDILITHIUM" && "pythonref/myenv/bin/python" "pythonref/sig_sol.py" "0x1111222233334444111122223333444411112222333344441111222233334444" "ETH" "cafecafecafecafecafecafecafecafecafecafecafecafecafecafecafecafe": No such file or directory (os error 2)] testVerifyShorter() (gas: 21635127)
+
+Encountered a total of 4 failing tests, 35 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 4 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

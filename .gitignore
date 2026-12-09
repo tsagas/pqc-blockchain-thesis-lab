@@ -1,0 +1,22 @@
+# Build & toolchain outputs
+target/
+out/
+cache/
+build/
+*.o
+*.a
+*.so
+*.pyc
+__pycache__/
+myenv/
+.venv/
+
+# Compiled binaries & local wrappers
+btqd
+btq-cli
+btq-tx
+sys_worker
+
+# OS / editor noise
+.DS_Store
+*.swp

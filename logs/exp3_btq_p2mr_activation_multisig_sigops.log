@@ -1,0 +1,377 @@
+=== THESIS LAB BATCH 5.3 REPORT: BTQ-CORE FUNCTIONAL P2MR TESTS (Tue Oct 20 09:39:48 PM UTC 2026) ===
+2026-10-20T21:39:48.935000Z TestFramework (INFO): PRNG seed is: 8095150260272575823
+2026-10-20T21:39:49.446000Z TestFramework (INFO): Initializing test directory /tmp/btq_func_test_zrd8s1ww
+2026-10-20T21:39:49.818000Z TestFramework (INFO): Deployment reports inactive before the height
+2026-10-20T21:39:49.819000Z TestFramework (INFO): A legacy witness-v0 Dilithium spend is valid below the height
+2026-10-20T21:39:49.848000Z TestFramework (INFO): P2MR works below the height too
+2026-10-20T21:39:49.851000Z TestFramework (INFO): The mempool refuses the legacy spend on both sides, by policy
+2026-10-20T21:39:49.852000Z TestFramework (INFO): Mining to one block below the activation height
+2026-10-20T21:39:50.027000Z TestFramework (INFO): The same spend is rejected in the activation block
+2026-10-20T21:39:50.032000Z TestFramework (INFO): The coin is frozen, not merely unrelayable
+2026-10-20T21:39:50.034000Z TestFramework (INFO): An ordinary block at the same height is fine
+2026-10-20T21:39:50.094000Z TestFramework (INFO): P2MR still works above the height
+2026-10-20T21:39:50.105000Z TestFramework (INFO): Activation is not retroactive: the old block survives a reindex
+2026-10-20T21:39:50.577000Z TestFramework (INFO): A reorg cannot carry a legacy spend across the boundary
+2026-10-20T21:39:50.653000Z TestFramework (INFO): The pre-activation spend is still spent after all of that
+2026-10-20T21:39:50.704000Z TestFramework (INFO): Stopping nodes
+2026-10-20T21:39:50.857000Z TestFramework (INFO): Cleaning up /tmp/btq_func_test_zrd8s1ww on exit
+2026-10-20T21:39:50.857000Z TestFramework (INFO): Tests successful
+2026-10-20T21:39:50.955000Z TestFramework (INFO): PRNG seed is: 4609066574481820979
+2026-10-20T21:39:50.956000Z TestFramework (INFO): Initializing test directory /tmp/btq_func_test_5d840rdm
+2026-10-20T21:39:51.326000Z TestFramework (INFO): 2-of-3 accumulator: every 2- and 3-signer subset spends and confirms
+2026-10-20T21:39:51.344000Z TestFramework (INFO):   subset (0, 1): accepted and mined
+2026-10-20T21:39:51.350000Z TestFramework (INFO):   subset (0, 2): accepted and mined
+2026-10-20T21:39:51.358000Z TestFramework (INFO):   subset (1, 2): accepted and mined
+2026-10-20T21:39:51.371000Z TestFramework (INFO):   subset (0, 1, 2): accepted and mined
+2026-10-20T21:39:51.371000Z TestFramework (INFO): 2-of-3 accumulator: a single signature is rejected
+2026-10-20T21:39:51.389000Z TestFramework (INFO):   rejected as expected: mempool-script-verify-flag-failed (Script evaluated without 
+2026-10-20T21:39:51.391000Z TestFramework (INFO): 3-of-3 accumulator: all three required
+2026-10-20T21:39:51.402000Z TestFramework (INFO):   3-of-3 confirmed; 2 signatures correctly rejected
+2026-10-20T21:39:51.402000Z TestFramework (INFO): OP_CHECKMULTISIGDILITHIUM: every 2-signer subset spends and confirms
+2026-10-20T21:39:51.410000Z TestFramework (INFO):   subset (0, 1): accepted and mined
+2026-10-20T21:39:51.416000Z TestFramework (INFO):   subset (0, 2): accepted and mined
+2026-10-20T21:39:51.424000Z TestFramework (INFO):   subset (1, 2): accepted and mined
+2026-10-20T21:39:51.424000Z TestFramework (INFO): OP_CHECKMULTISIGDILITHIUM: under-threshold rejected
+2026-10-20T21:39:51.428000Z TestFramework (INFO):   rejected as expected: mempool-script-verify-flag-failed (Operation not valid with 
+2026-10-20T21:39:51.428000Z TestFramework (INFO): All Dilithium P2MR multisig tests passed.
+2026-10-20T21:39:51.479000Z TestFramework (INFO): Stopping nodes
+2026-10-20T21:39:51.581000Z TestFramework (INFO): Cleaning up /tmp/btq_func_test_5d840rdm on exit
+2026-10-20T21:39:51.582000Z TestFramework (INFO): Tests successful
+2026-10-20T21:39:51.693000Z TestFramework (INFO): PRNG seed is: 2031005268250989975
+2026-10-20T21:39:51.694000Z TestFramework (INFO): Initializing test directory /tmp/btq_func_test_te163rse
+
+[94m[1m
+ ____  _____ ___    ____  _ _ _ _   _     _
+| __ )|_   _/ _ \  |  _ \(_) (_) |_| |__ (_)_   _ _ __ ___
+|  _ \  | || | | | | | | | | | | __| '_ \| | | | | '_ ` _ \
+| |_) | | || |_| | | |_| | | | | |_| | | | | |_| | | | | | |
+|____/  |_| \__\_\ |____/|_|_|_|\__|_| |_|_|\__,_|_| |_| |_|
+ ____  _                        ___       _                       _   _
+/ ___|(_) __ _  ___  _ __  ___ |_ _|_ __ | |_ ___  __ _ _ __ __ _| |_(_) ___  _ __
+\___ \| |/ _` |/ _ \| '_ \/ __| | || '_ \| __/ _ \/ _` | '__/ _` | __| |/ _ \| '_ \
+ ___) | | (_| | (_) | |_) \__ \ | || | | | ||  __/ (_| | | | (_| | |_| | (_) | | | |
+|____/|_|\__, |\___/| .__/|___/|___|_| |_|\__\___|\__, |_|  \__,_|\__|_|\___/|_| |_|
+         |___/      |_|                            |___/
+[0m
+[1m  Security Test Suite for Dilithium Opcode Protections[0m
+
+2026-10-20T21:39:51.962000Z TestFramework (INFO): Generating blocks for coinbase maturity...
+
+[94m========================================================================[0m
+[1m  TEST 1 — Dilithium Sigop Counting[0m
+[94m========================================================================[0m
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 1a. OP_CHECKSIGDILITHIUM counts at Dilithium cost
+    • single OP_CHECKSIGDILITHIUM: 50 sigop cost unit(s)
+    • single OP_CHECKSIGDILITHIUMVERIFY: 50 sigop cost unit(s)
+    • both Dilithium checksig variants: 100 sigop cost unit(s)
+    • ECDSA OP_CHECKSIG (control): 1 sigop cost unit(s)
+    • ECDSA + Dilithium mixed: 51 sigop cost unit(s)
+    [92m✔[0m [92mPASSED[0m  
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 1b. OP_CHECKMULTISIGDILITHIUM uses N-of-M counting
+    • 3 keys (OP_3 prefix): 150 sigop cost unit(s)
+    • 2 keys (OP_2 prefix): 100 sigop cost unit(s)
+    • 1 key  (OP_1 prefix): 50 sigop cost unit(s)
+    • no OP_N prefix -> 20 (MAX): 1000 sigop cost unit(s)
+    • ECDSA 3-key multisig (control): 3 sigop cost unit(s)
+    • ECDSA 3-key cost = 3; Dilithium 3-key cost = 150
+    [92m✔[0m [92mPASSED[0m  
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 1c. Complex mixed-opcode script
+    • 1+1+50+50+3+100 = 205 sigop cost units
+    [92m✔[0m [92mPASSED[0m  
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 1d. DoS attack vector: repeated OP_CHECKSIGDILITHIUMVERIFY
+    • 10 repeated CHECKSIGDILITHIUMVERIFY -> 500 sigop cost units
+    • 50 repeated CHECKSIGDILITHIUMVERIFY -> 2500 sigop cost units
+    • 100 repeated CHECKSIGDILITHIUMVERIFY -> 5000 sigop cost units
+    [92m✔[0m [92mPASSED[0m  DoS vector properly bounded by sigop counting
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 1e. Non-sigop opcodes correctly excluded
+    • OP_DILITHIUM_PUBKEY: 0 sigops
+    • P2PKH template: 0 sigops
+    • mixed non-sigop: 0 sigops
+    • empty script: 0 sigops
+    [92m✔[0m [92mPASSED[0m  
+
+[94m========================================================================[0m
+[1m  TEST 2 — OP_SUCCESSx Range Exclusion[0m
+[94m========================================================================[0m
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 2a. Dilithium opcodes excluded from OP_SUCCESSx
+    • 0xbb OP_CHECKSIGDILITHIUM                     fixed=no  old=yes
+    • 0xbc OP_CHECKSIGDILITHIUMVERIFY               fixed=no  old=yes
+    • 0xbd OP_CHECKMULTISIGDILITHIUM                fixed=no  old=yes
+    • 0xbe OP_CHECKMULTISIGDILITHIUMVERIFY          fixed=no  old=yes
+    • 0xbf OP_DILITHIUM_PUBKEY                      fixed=no  old=yes
+    [92m✔[0m [92mPASSED[0m  Dilithium range (0xbb-0xbf) excluded
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 2b. Opcodes 0xc0-0xfe remain OP_SUCCESSx
+    • 0xc0 -> OP_SUCCESSx
+    • 0xc1 -> OP_SUCCESSx
+    • 0xd0 -> OP_SUCCESSx
+    • 0xef -> OP_SUCCESSx
+    • 0xfe -> OP_SUCCESSx
+    [92m✔[0m [92mPASSED[0m  
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 2c. Boundary values
+    • 0xba OP_CHECKSIGADD   -> not OP_SUCCESSx
+    • 0xbf OP_DILITHIUM_PK  -> not OP_SUCCESSx
+    • 0xc0 first OP_SUCCESS -> OP_SUCCESSx
+    • 0xff OP_INVALIDOPCODE -> not OP_SUCCESSx
+    [92m✔[0m [92mPASSED[0m  
+
+[94m========================================================================[0m
+[1m  TEST 3 — Dilithium Disabled in Tapscript (on-chain)[0m
+[94m========================================================================[0m
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 3a. OP_CHECKSIGDILITHIUM in tapscript -> MUST REJECT
+    • reject-reason: mempool-script-verify-flag-failed (Dilithium opcodes are only available in P2MR 
+    [92m✔[0m [92mPASSED[0m  OP_CHECKSIGDILITHIUM correctly rejected
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 3b. OP_CHECKSIGDILITHIUMVERIFY in tapscript -> MUST REJECT
+    • reject-reason: mempool-script-verify-flag-failed (Dilithium opcodes are only available in P2MR 
+    [92m✔[0m [92mPASSED[0m  OP_CHECKSIGDILITHIUMVERIFY correctly rejected
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 3c. OP_CHECKMULTISIGDILITHIUM in tapscript -> MUST REJECT
+    • reject-reason: mempool-script-verify-flag-failed (Dilithium opcodes are only available in P2MR 
+    [92m✔[0m [92mPASSED[0m  OP_CHECKMULTISIGDILITHIUM correctly rejected
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 3d. OP_CHECKMULTISIGDILITHIUMVERIFY in tapscript -> MUST REJECT
+    • reject-reason: mempool-script-verify-flag-failed (Dilithium opcodes are only available in P2MR 
+    [92m✔[0m [92mPASSED[0m  OP_CHECKMULTISIGDILITHIUMVERIFY correctly rejected
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 3e. OP_DILITHIUM_PUBKEY in tapscript -> MUST REJECT
+    • reject-reason: mempool-script-verify-flag-failed (Dilithium opcodes are only available in P2MR 
+    [92m✔[0m [92mPASSED[0m  OP_DILITHIUM_PUBKEY correctly rejected
+[94m------------------------------------------------------------------------[0m
+  [93m▶[0m 3f. OP_TRUE in tapscript -> MUST ACCEPT (control test)
+    [92m✔[0m [92mPASSED[0m  Tapscript execution works correctly
+
+[94m========================================================================[0m
+[1m  ALL TESTS COMPLETE[0m
+[94m========================================================================[0m
+
+  [92m✔[0m [92m[1mAll Dilithium security tests passed![0m
+
+2026-10-20T21:39:52.477000Z TestFramework (INFO): Stopping nodes
+2026-10-20T21:39:52.630000Z TestFramework (INFO): Cleaning up /tmp/btq_func_test_te163rse on exit
+2026-10-20T21:39:52.630000Z TestFramework (INFO): Tests successful
+--- INSPECT HOW feature_p2mr_dilithium_multisig.py CONSTRUCTS & SIGNS P2MR LEAVES ---
+#!/usr/bin/env python3
+# Copyright (c) 2026 The BTQ Core developers
+# Distributed under the MIT software license, see the accompanying
+# file COPYING or http://www.opensource.org/licenses/mit-license.php.
+"""Real m-of-n Dilithium multisig spends inside BIP360 P2MR.
+
+BTQ has no Dilithium key aggregation, so m-of-n must be script-level. This test
+exercises *actual* multisig spends (real Dilithium signatures, real mining
+confirmation), which the existing feature_p2mr.py suite does not.
+
+It covers two leaf constructions:
+
+  1. A threshold accumulator built from OP_CHECKSIGDILITHIUM (emulating BIP342
+     OP_CHECKSIGADD):
+
+         OP_0
+         (per key)  OP_TOALTSTACK <pk> OP_CHECKSIGDILITHIUM OP_FROMALTSTACK OP_ADD
+         <m> OP_GREATERTHANOREQUAL
+
+     Non-signers contribute an empty signature (which OP_CHECKSIGDILITHIUM scores
+     as 0 without failing). This yields correct m-of-n semantics for *any* subset
+     of signers, and is what a robust wallet should use.
+
+  2. The native OP_CHECKMULTISIGDILITHIUM opcode (standard Bitcoin multisig script
+     layout). After the interpreter fix, any m-of-n signer subset is accepted.
+"""
+
+from test_framework.blocktools import COINBASE_MATURITY
+from test_framework.messages import (
+    COutPoint,
+    CTransaction,
+    CTxIn,
+    CTxInWitness,
+    CTxOut,
+    SEQUENCE_FINAL,
+)
+from test_framework.script import (
+    CScript,
+    OP_0,
+    OP_ADD,
+    OP_CHECKMULTISIGDILITHIUM,
+    OP_CHECKSIGDILITHIUM,
+    OP_FROMALTSTACK,
+    OP_GREATERTHANOREQUAL,
+    OP_TOALTSTACK,
+    SIGHASH_ALL,
+    TaprootSignatureHash,
+    p2mr_construct,
+)
+from test_framework.dilithium import DilithiumKey, dilithium_available
+from test_framework.test_framework import BTQTestFramework, SkipTest
+from test_framework.wallet import MiniWallet
+
+
+def threshold_leaf(m, pubkeys):
+    """OP_CHECKSIGDILITHIUM accumulator: correct m-of-n for any signer subset."""
+    ops = [OP_0]
+    for pk in pubkeys:
+        ops += [OP_TOALTSTACK, pk, OP_CHECKSIGDILITHIUM, OP_FROMALTSTACK, OP_ADD]
+    ops += [m, OP_GREATERTHANOREQUAL]
+    return CScript(ops)
+
+
+def checkmultisig_leaf(m, pubkeys):
+    """<m> pk.. <n> OP_CHECKMULTISIGDILITHIUM (standard Bitcoin multisig layout)."""
+    return CScript([m, *pubkeys, len(pubkeys), OP_CHECKMULTISIGDILITHIUM])
+
+
+class P2MRDilithiumMultisigTest(BTQTestFramework):
+    FUND_SATOSHIS = 200_000
+
+    def set_test_params(self):
+        self.num_nodes = 1
+        self.setup_clean_chain = True
+        self.extra_args = [['-acceptnonstdtxn=1']]
+
+    def skip_test_if_missing_module(self):
+        if not dilithium_available():
+            raise SkipTest("could not build the Dilithium reference library (needs a C compiler)")
+
+    def run_test(self):
+        self.node = self.nodes[0]
+        self.wallet = MiniWallet(self.node)
+        self.generate(self.wallet, COINBASE_MATURITY + 30)
+
+        # Deterministic participant keys.
+        self.keys = [DilithiumKey(seed=bytes([i + 1]) * 32) for i in range(3)]
+        self.pubkeys = [k.pubkey for k in self.keys]
+
+        self.test_threshold_all_subsets()
+        self.test_threshold_under_threshold_rejected()
+        self.test_n_of_n()
+        self.test_checkmultisigdilithium_all_subsets()
+
+        self.log.info("All Dilithium P2MR multisig tests passed.")
+
+    # ------------------------------------------------------------------ helpers
+    def fund(self, spk):
+        f = self.wallet.send_to(from_node=self.node, scriptPubKey=spk, amount=self.FUND_SATOSHIS)
+        self.generate(self.node, 1)
+        return f
+
+    def _build_spend_tx(self, fund, p2mr):
+        tx = CTransaction()
+        tx.nVersion = 2
+        tx.vin = [CTxIn(COutPoint(int(fund['txid'], 16), fund['sent_vout']), b'', SEQUENCE_FINAL)]
+        tx.vout = [CTxOut(180_000, p2mr.scriptPubKey)]
+        return tx
+
+    def _finish_and_send(self, tx, p2mr, leaf_name, exec_items):
+        leaf = p2mr.leaves[leaf_name]
+        cb = bytes([leaf.version | 1]) + leaf.merklebranch
+        wit = CTxInWitness()
+        wit.scriptWitness.stack = list(exec_items) + [bytes(leaf.script), cb]
+        tx.wit.vtxinwit = [wit]
+        tx.rehash()
+        try:
+            txid = self.node.sendrawtransaction(hexstring=tx.serialize().hex(), maxfeerate=0)
+            return {'accepted': True, 'txid': txid, 'error': ''}
+        except Exception as e:  # noqa: BLE001
+            return {'accepted': False, 'txid': '', 'error': str(e)}
+
+    def _sighash(self, tx, leaf, fund_spk):
+        """BIP341 tapscript sighash for P2MR (required since v0.4.0)."""
+        spent = [CTxOut(self.FUND_SATOSHIS, fund_spk)]
+        return TaprootSignatureHash(
+            tx, spent, SIGHASH_ALL,
+            input_index=0,
+            scriptpath=True,
+            script=bytes(leaf.script),
+            leaf_ver=leaf.version,
+        )
+
+    def spend_threshold(self, fund, p2mr, leaf_name, signer_indices):
+        """Spend an accumulator leaf using the given subset of signer indices."""
+        tx = self._build_spend_tx(fund, p2mr)
+        leaf = p2mr.leaves[leaf_name]
+        sighash = self._sighash(tx, leaf, p2mr.scriptPubKey)
+        sigs = {i: self.keys[i].sign(sighash) + bytes([SIGHASH_ALL]) for i in signer_indices}
+        # One slot per key, empty if that key did not sign; key[0] processed
+        # first, so slots are pushed in reverse key order.
+        exec_items = [sigs.get(k, b'') for k in reversed(range(len(self.pubkeys)))]
+        return self._finish_and_send(tx, p2mr, leaf_name, exec_items)
+
+    def spend_checkmultisig(self, fund, p2mr, leaf_name, signer_indices):
+        """Spend a CHECKMULTISIGDILITHIUM leaf; sigs ordered by ascending key index."""
+        tx = self._build_spend_tx(fund, p2mr)
+        leaf = p2mr.leaves[leaf_name]
+        sighash = self._sighash(tx, leaf, p2mr.scriptPubKey)
+        ordered = sorted(signer_indices)
+        exec_items = [b'']  # CHECKMULTISIG NULLDUMMY element
+        exec_items += [self.keys[i].sign(sighash) + bytes([SIGHASH_ALL]) for i in ordered]
+        return self._finish_and_send(tx, p2mr, leaf_name, exec_items)
+
+    def mine_and_verify(self, txid):
+        block_hash = self.generate(self.node, 1)[0]
+        assert txid in self.node.getblock(block_hash)['tx'], "spend not mined"
+
+    # ------------------------------------------------------------------- tests
+    def test_threshold_all_subsets(self):
+        self.log.info("2-of-3 accumulator: every 2- and 3-signer subset spends and confirms")
+        leaf = threshold_leaf(2, self.pubkeys)
+        for subset in [(0, 1), (0, 2), (1, 2), (0, 1, 2)]:
+            p2mr = p2mr_construct([("ms", leaf)])
+            fund = self.fund(p2mr.scriptPubKey)
+            r = self.spend_threshold(fund, p2mr, "ms", subset)
+            assert r['accepted'], f"subset {subset} should spend: {r['error']}"
+            self.mine_and_verify(r['txid'])
+            self.log.info(f"  subset {subset}: accepted and mined")
+
+    def test_threshold_under_threshold_rejected(self):
+        self.log.info("2-of-3 accumulator: a single signature is rejected")
+        leaf = threshold_leaf(2, self.pubkeys)
+        p2mr = p2mr_construct([("ms", leaf)])
+        fund = self.fund(p2mr.scriptPubKey)
+        r = self.spend_threshold(fund, p2mr, "ms", (1,))
+        assert not r['accepted'], "under-threshold spend must be rejected"
+        self.log.info(f"  rejected as expected: {r['error'][:60]}")
+
+        # Empty signatures for everyone -> accumulator = 0 < 2 -> reject.
+        r0 = self.spend_threshold(fund, p2mr, "ms", ())
+        assert not r0['accepted'], "zero-signature spend must be rejected"
+
+    def test_n_of_n(self):
+        self.log.info("3-of-3 accumulator: all three required")
+        leaf = threshold_leaf(3, self.pubkeys)
+        p2mr = p2mr_construct([("ms", leaf)])
+        fund = self.fund(p2mr.scriptPubKey)
+        r_bad = self.spend_threshold(fund, p2mr, "ms", (0, 2))
+        assert not r_bad['accepted'], "2 of 3 must fail for a 3-of-3"
+        r_ok = self.spend_threshold(fund, p2mr, "ms", (0, 1, 2))
+        assert r_ok['accepted'], f"3-of-3 with all signers should pass: {r_ok['error']}"
+        self.mine_and_verify(r_ok['txid'])
+        self.log.info("  3-of-3 confirmed; 2 signatures correctly rejected")
+
+    def test_checkmultisigdilithium_all_subsets(self):
+        self.log.info("OP_CHECKMULTISIGDILITHIUM: every 2-signer subset spends and confirms")
+        leaf = checkmultisig_leaf(2, self.pubkeys)
+        for subset in [(0, 1), (0, 2), (1, 2)]:
+            p2mr = p2mr_construct([("ms", leaf)])
+            fund = self.fund(p2mr.scriptPubKey)
+            r = self.spend_checkmultisig(fund, p2mr, "ms", subset)
+            assert r['accepted'], f"subset {subset} should spend: {r['error']}"
+            self.mine_and_verify(r['txid'])
+            self.log.info(f"  subset {subset}: accepted and mined")
+
+        self.log.info("OP_CHECKMULTISIGDILITHIUM: under-threshold rejected")
+        p2mr = p2mr_construct([("ms", leaf)])
+        fund = self.fund(p2mr.scriptPubKey)
+        r = self.spend_checkmultisig(fund, p2mr, "ms", (0,))
+        assert not r['accepted'], "single signature must fail for 2-of-3"
+        self.log.info(f"  rejected as expected: {r['error'][:60]}")
+
+
+if __name__ == '__main__':
+    P2MRDilithiumMultisigTest().main()
